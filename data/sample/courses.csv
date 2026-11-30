@@ -1,0 +1,121 @@
+course_id,program_id,course_code,course_title,credits,level,is_core,term_offered,typical_class_size
+P01-C01,P01,0110001,Foundations of Computing,20,100,True,Both,35
+P01-C02,P01,0110002,Programming Fundamentals,20,100,True,Both,42
+P01-C03,P01,0110003,Discrete Mathematics,20,100,True,Fall,49
+P01-C04,P01,0110004,Computer Systems,20,100,False,Both,56
+P01-C05,P01,0120005,Data Structures & Algorithms,20,200,True,Both,63
+P01-C06,P01,0120006,Object-Oriented Design,20,200,True,Fall,70
+P01-C07,P01,0120007,Databases & Information Systems,20,200,False,Both,77
+P01-C08,P01,0120008,Operating Systems,20,200,False,Both,29
+P01-C09,P01,0130009,Machine Learning,15,300,True,Fall,36
+P01-C10,P01,0130010,Distributed Systems,15,300,False,Both,43
+P01-C11,P01,0130011,Software Security,15,300,False,Both,50
+P01-C12,P01,0130012,Capstone Project,15,300,True,Fall,57
+P02-C01,P02,0210001,Introduction to Data Science,20,100,True,Both,35
+P02-C02,P02,0210002,Statistical Thinking,20,100,True,Both,42
+P02-C03,P02,0210003,Python for Analytics,20,100,True,Fall,49
+P02-C04,P02,0210004,Data Ethics & Governance,20,100,False,Both,56
+P02-C05,P02,0220005,Data Wrangling,20,200,True,Both,63
+P02-C06,P02,0220006,Regression Modelling,20,200,True,Fall,70
+P02-C07,P02,0220007,Data Visualisation,20,200,False,Both,77
+P02-C08,P02,0220008,Relational Databases,20,200,False,Both,29
+P02-C09,P02,0230009,Predictive Analytics,15,300,True,Fall,36
+P02-C10,P02,0230010,Big Data Platforms,15,300,False,Both,43
+P02-C11,P02,0230011,Experimentation & Causal Inference,15,300,False,Both,50
+P02-C12,P02,0230012,Analytics Capstone,15,300,True,Fall,57
+P03-C01,P03,0310001,Introduction to Software Engineering,20,100,True,Both,35
+P03-C02,P03,0310002,Web Development Fundamentals,20,100,True,Both,42
+P03-C03,P03,0310003,Requirements Engineering,20,100,False,Fall,49
+P03-C04,P03,0310004,Mathematics for Engineers,20,100,True,Both,56
+P03-C05,P03,0320005,Agile Methods & Testing,20,200,True,Both,63
+P03-C06,P03,0320006,Human-Computer Interaction,20,200,False,Fall,70
+P03-C07,P03,0320007,Cloud & DevOps,20,200,False,Both,77
+P03-C08,P03,0320008,Database Engineering,20,200,True,Both,29
+P03-C09,P03,0330009,Software Architecture,15,300,True,Fall,36
+P03-C10,P03,0330010,Mobile Application Development,15,300,False,Both,43
+P03-C11,P03,0330011,Engineering Team Project,15,300,True,Both,50
+P03-C12,P03,0330012,Professional Practice,15,300,False,Fall,57
+P04-C01,P04,0410001,Principles of Management,20,100,True,Both,35
+P04-C02,P04,0410002,Introduction to Marketing,20,100,True,Both,42
+P04-C03,P04,0410003,Business Mathematics,20,100,True,Fall,49
+P04-C04,P04,0410004,Organisational Behaviour,20,100,False,Both,56
+P04-C05,P04,0420005,Financial Accounting,20,200,True,Both,63
+P04-C06,P04,0420006,Operations Management,20,200,True,Fall,70
+P04-C07,P04,0420007,Consumer Behaviour,20,200,False,Both,77
+P04-C08,P04,0420008,Business Analytics,20,200,False,Both,29
+P04-C09,P04,0430009,Strategic Management,15,300,True,Fall,36
+P04-C10,P04,0430010,International Business,15,300,False,Both,43
+P04-C11,P04,0430011,Entrepreneurship,15,300,False,Both,50
+P04-C12,P04,0430012,Business Consulting Project,15,300,True,Fall,57
+P05-C01,P05,0510001,Foundations of Accounting,20,100,True,Both,35
+P05-C02,P05,0510002,Business Law,20,100,False,Both,42
+P05-C03,P05,0510003,Quantitative Methods,20,100,True,Fall,49
+P05-C04,P05,0510004,Principles of Economics,20,100,True,Both,56
+P05-C05,P05,0520005,Financial Reporting,20,200,True,Both,63
+P05-C06,P05,0520006,Management Accounting,20,200,True,Fall,70
+P05-C07,P05,0520007,Corporate Finance,20,200,True,Both,77
+P05-C08,P05,0520008,Taxation Principles,20,200,False,Both,29
+P05-C09,P05,0530009,Audit & Assurance,15,300,True,Fall,36
+P05-C10,P05,0530010,Financial Modelling,15,300,False,Both,43
+P05-C11,P05,0530011,Investment Analysis,15,300,False,Both,50
+P05-C12,P05,0530012,Accounting Capstone,15,300,True,Fall,57
+P06-C01,P06,0610001,Introduction to Psychology,20,100,True,Both,35
+P06-C02,P06,0610002,Research Methods I,20,100,True,Both,42
+P06-C03,P06,0610003,Biological Psychology,20,100,True,Fall,49
+P06-C04,P06,0610004,Developmental Psychology,20,100,False,Both,56
+P06-C05,P06,0620005,Cognitive Psychology,20,200,True,Both,63
+P06-C06,P06,0620006,Social Psychology,20,200,True,Fall,70
+P06-C07,P06,0620007,Research Methods II,20,200,True,Both,77
+P06-C08,P06,0620008,Personality & Individual Differences,20,200,False,Both,29
+P06-C09,P06,0630009,Clinical Psychology,15,300,True,Fall,36
+P06-C10,P06,0630010,Neuroscience,15,300,False,Both,43
+P06-C11,P06,0630011,Applied Psychology Project,15,300,True,Both,50
+P06-C12,P06,0630012,Professional Ethics in Psychology,15,300,False,Fall,57
+P07-C01,P07,0710001,Foundations of Nursing Practice,20,100,True,Both,35
+P07-C02,P07,0710002,Anatomy & Physiology,20,100,True,Both,42
+P07-C03,P07,0710003,Professional Values,20,100,True,Fall,49
+P07-C04,P07,0710004,Communication in Healthcare,20,100,False,Both,56
+P07-C05,P07,0720005,Adult Nursing Care,20,200,True,Both,63
+P07-C06,P07,0720006,Pharmacology,20,200,True,Fall,70
+P07-C07,P07,0720007,Clinical Placement I,20,200,True,Both,77
+P07-C08,P07,0720008,Public Health Nursing,20,200,False,Both,29
+P07-C09,P07,0730009,Complex Care,15,300,True,Fall,36
+P07-C10,P07,0730010,Clinical Placement II,15,300,True,Both,43
+P07-C11,P07,0730011,Leadership in Nursing,15,300,False,Both,50
+P07-C12,P07,0730012,Evidence-Based Practice,15,300,False,Fall,57
+P08-C01,P08,0810001,Introduction to Public Health,20,100,True,Both,35
+P08-C02,P08,0810002,Epidemiology Foundations,20,100,True,Both,42
+P08-C03,P08,0810003,Health Promotion,20,100,False,Fall,49
+P08-C04,P08,0810004,Biostatistics,20,100,True,Both,56
+P08-C05,P08,0820005,Health Policy & Systems,20,200,True,Both,63
+P08-C06,P08,0820006,Environmental Health,20,200,False,Fall,70
+P08-C07,P08,0820007,Community Health Practice,20,200,True,Both,77
+P08-C08,P08,0820008,Research Methods in Health,20,200,True,Both,29
+P08-C09,P08,0830009,Global Health,15,300,False,Fall,36
+P08-C10,P08,0830010,Health Programme Evaluation,15,300,True,Both,43
+P08-C11,P08,0830011,Public Health Dissertation,15,300,True,Both,50
+P08-C12,P08,0830012,Digital Health,15,300,False,Fall,57
+P09-C01,P09,0910001,Introduction to Education,20,100,True,Both,35
+P09-C02,P09,0910002,Learning & Development,20,100,True,Both,42
+P09-C03,P09,0910003,Educational Philosophy,20,100,False,Fall,49
+P09-C04,P09,0910004,Academic Literacies,20,100,True,Both,56
+P09-C05,P09,0920005,Curriculum Studies,20,200,True,Both,63
+P09-C06,P09,0920006,Assessment & Feedback,20,200,True,Fall,70
+P09-C07,P09,0920007,Inclusive Education,20,200,False,Both,77
+P09-C08,P09,0920008,Classroom Practice,20,200,True,Both,29
+P09-C09,P09,0930009,Education Policy,15,300,False,Fall,36
+P09-C10,P09,0930010,Research Project in Education,15,300,True,Both,43
+P09-C11,P09,0930011,Digital Learning Design,15,300,False,Both,50
+P09-C12,P09,0930012,Professional Studies,15,300,True,Fall,57
+P10-C01,P10,1010001,Introduction to Communication,20,100,True,Both,35
+P10-C02,P10,1010002,Media & Society,20,100,True,Both,42
+P10-C03,P10,1010003,Writing for Media,20,100,True,Fall,49
+P10-C04,P10,1010004,Visual Communication,20,100,False,Both,56
+P10-C05,P10,1020005,Digital Storytelling,20,200,True,Both,63
+P10-C06,P10,1020006,Journalism Practice,20,200,True,Fall,70
+P10-C07,P10,1020007,Public Relations,20,200,False,Both,77
+P10-C08,P10,1020008,Media Research Methods,20,200,True,Both,29
+P10-C09,P10,1030009,Strategic Communication,15,300,True,Fall,36
+P10-C10,P10,1030010,Media Production Project,15,300,True,Both,43
+P10-C11,P10,1030011,Communication Ethics,15,300,False,Both,50
+P10-C12,P10,1030012,Audience Analytics,15,300,False,Fall,57

@@ -1,0 +1,13 @@
+{
+  "students": 310,
+  "programs": 10,
+  "courses": 120,
+  "enrolments": 2875,
+  "assessments": 11348,
+  "attendance": 11445,
+  "lms_events": 11511,
+  "advising_sessions": 746,
+  "support_tickets": 702,
+  "finance": 813,
+  "term_outcomes": 813
+}

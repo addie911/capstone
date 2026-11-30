@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# ---------------------------------------------------------------------------
+# Test / tooling caches
+# ---------------------------------------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Notebooks
+# ---------------------------------------------------------------------------
+.ipynb_checkpoints/
+*_executed.ipynb
+
+# ---------------------------------------------------------------------------
+# Generated data (regenerable with `python scripts/run_all.py`)
+# data/sample/, data/processed/ml_ready/ and data/metadata/ ARE committed.
+# ---------------------------------------------------------------------------
+data/raw/
+data/interim/
+data/processed/quarantine/
+data/processed/clean/
+data/processed/feature_store/
+
+# ---------------------------------------------------------------------------
+# Generated artefacts
+# ---------------------------------------------------------------------------
+artifacts/mlruns/
+artifacts/figures/
+artifacts/reports/eda_profile.html
+artifacts/reports/quality_report.html
+artifacts/reports/*.png
+artifacts/tmp/
+*.log
+
+# Keep: artifacts/models/*.joblib, artifacts/models/*.json,
+#       artifacts/reports/metrics.json, artifacts/reports/runs_summary.csv
+!artifacts/models/
+!artifacts/reports/metrics.json
+!artifacts/reports/runs_summary.csv

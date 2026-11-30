@@ -1,0 +1,11 @@
+program_id,program_name,faculty,level,duration_years,core_course_count,entry_difficulty
+P01,BSc Computer Science,Computing & Engineering,Undergraduate,3,7,0.62
+P02,BSc Data Science & Analytics,Computing & Engineering,Undergraduate,3,7,0.58
+P03,BSc Software Engineering,Computing & Engineering,Undergraduate,3,7,0.55
+P04,BSc Business Administration,Business & Economics,Undergraduate,3,7,0.4
+P05,BSc Accounting & Finance,Business & Economics,Undergraduate,3,8,0.52
+P06,BSc Psychology,Health & Social Sciences,Undergraduate,3,8,0.44
+P07,BSc Nursing,Health & Social Sciences,Undergraduate,3,8,0.6
+P08,BSc Public Health,Health & Social Sciences,Undergraduate,3,8,0.42
+P09,BA Education Studies,Education & Humanities,Undergraduate,3,8,0.36
+P10,BA Communication & Media,Education & Humanities,Undergraduate,3,8,0.34

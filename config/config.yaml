@@ -1,0 +1,85 @@
+# =============================================================================
+# Northfield University - Student Success Platform
+# Single source of runtime configuration. Override with environment variables
+# (see src/aurora/config.py) so the same code runs in CI, locally and in prod.
+# =============================================================================
+
+project:
+  name: northfield-student-success
+  institution: Northfield University
+  office: Office of Student Success
+  version: 1.0.0
+  seed: 42
+
+paths:
+  data_raw: data/raw
+  data_interim: data/interim
+  data_clean: data/processed/clean
+  data_quarantine: data/processed/quarantine
+  feature_store: data/processed/feature_store
+  ml_ready: data/processed/ml_ready
+  sample: data/sample
+  metadata: data/metadata
+  artifacts: artifacts
+  models: artifacts/models
+  reports: artifacts/reports
+  figures: artifacts/figures
+  mlruns: artifacts/mlruns
+  logs: artifacts/logs
+
+api:
+  host: 127.0.0.1
+  port: 8010
+  base_url: http://127.0.0.1:8010
+  api_key: northfield-demo-key
+  page_size: 1000
+  timeout_seconds: 30
+  max_retries: 3
+  snapshot_version: v1
+
+source:
+  # The warehouse extract this platform ingests. Declared so the API and the
+  # generator can never drift apart.
+  name: northfield_warehouse
+  tables:
+    - students
+    - programs
+    - courses
+    - enrolments
+    - assessments
+    - attendance
+    - lms_events
+    - advising_sessions
+    - support_tickets
+    - finance
+
+data:
+  n_students: 3000
+  terms:
+    - 2024-Fall
+    - 2025-Spring
+    - 2025-Fall
+    - 2026-Spring
+  courses_per_student: [3, 4]
+  census_week: 6
+  term_weeks: 14
+  defect_profile: realistic
+  sample_students: 300
+  snapshot_date: "2026-04-24"   # extract pulled after the 2026-Spring term closed
+
+model:
+  target: at_risk
+  test_term: 2026-Spring
+  validation_term: 2025-Fall
+  cv_folds: 5
+  capacity_per_term: 300
+  random_state: 42
+  intervention_cost: 250          # per advising intervention (currency units)
+  tuition_per_term: 4200          # retained tuition per student per term
+  threshold_grid: [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50]
+
+dashboard:
+  title: Northfield University - Student Success
+  page_icon: "🎓"
+  default_term: 2026-Spring
+  refresh_seconds: 0
