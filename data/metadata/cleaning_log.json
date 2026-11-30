@@ -1,0 +1,307 @@
+{
+  "generated_at": "2026-11-30T21:51:44",
+  "quarantine_rows": 68,
+  "processed_rows": {
+    "programs": 10,
+    "courses": 120,
+    "students": 3000,
+    "enrolments": 29500,
+    "assessments": 117068,
+    "attendance": 118146,
+    "lms_events": 118134,
+    "advising_sessions": 7114,
+    "support_tickets": 7235,
+    "finance": 8439,
+    "term_outcomes": 8439
+  },
+  "actions": [
+    {
+      "table": "students",
+      "action": "normalize_text",
+      "column": "first_name",
+      "rows_affected": 124,
+      "policy": "trim, collapse whitespace, title case",
+      "note": "3060 non-null values processed"
+    },
+    {
+      "table": "students",
+      "action": "normalize_text",
+      "column": "last_name",
+      "rows_affected": 124,
+      "policy": "trim, collapse whitespace, title case",
+      "note": "3060 non-null values processed"
+    },
+    {
+      "table": "students",
+      "action": "normalize_text",
+      "column": "city",
+      "rows_affected": 414,
+      "policy": "trim, collapse whitespace, title case",
+      "note": "3060 non-null values processed"
+    },
+    {
+      "table": "students",
+      "action": "quarantine_value",
+      "column": "email",
+      "rows_affected": 87,
+      "policy": "null out invalid address, keep the student row",
+      "note": "invalid addresses cannot be repaired"
+    },
+    {
+      "table": "students",
+      "action": "impute_flag",
+      "column": "email",
+      "rows_affected": 164,
+      "policy": "null + email_missing flag",
+      "note": "missing contact details"
+    },
+    {
+      "table": "students",
+      "action": "normalize_format",
+      "column": "phone",
+      "rows_affected": 2860,
+      "policy": "canonical E.164 (+44...)",
+      "note": "three source formats collapsed"
+    },
+    {
+      "table": "students",
+      "action": "impute_flag",
+      "column": "phone",
+      "rows_affected": 200,
+      "policy": "null + phone_missing flag",
+      "note": "optional field"
+    },
+    {
+      "table": "students",
+      "action": "constraint",
+      "column": "birth_date",
+      "rows_affected": 12,
+      "policy": "future dates to null",
+      "note": "date-of-birth keying errors"
+    },
+    {
+      "table": "students",
+      "action": "map_vocabulary",
+      "column": "gender",
+      "rows_affected": 72,
+      "policy": "canonical gender vocabulary",
+      "note": "unmapped values fall back to 'Prefer not to say'"
+    },
+    {
+      "table": "students",
+      "action": "constraint",
+      "column": "prior_gpa",
+      "rows_affected": 8,
+      "policy": "clip to the 0.0-4.0 scale",
+      "note": "legacy scale migration"
+    },
+    {
+      "table": "students",
+      "action": "constraint",
+      "column": "record_updated_at",
+      "rows_affected": 71,
+      "policy": "cap future timestamps at the snapshot date",
+      "note": "locale format drift produced future dates"
+    },
+    {
+      "table": "students",
+      "action": "quarantine_value",
+      "column": "program_id",
+      "rows_affected": 6,
+      "policy": "null out retired programme code and flag it",
+      "note": "programme not in the catalogue"
+    },
+    {
+      "table": "students",
+      "action": "deduplicate",
+      "column": "student_id",
+      "rows_affected": 60,
+      "policy": "keep most complete then most recent",
+      "note": "SIS sync re-inserted rows"
+    },
+    {
+      "table": "enrolments",
+      "action": "map_vocabulary",
+      "column": "term_name",
+      "rows_affected": 443,
+      "policy": "canonical term labels",
+      "note": "SIS vs analytics feed formats reconciled"
+    },
+    {
+      "table": "enrolments",
+      "action": "map_vocabulary",
+      "column": "status",
+      "rows_affected": 590,
+      "policy": "canonical enrolment status",
+      "note": "0 unmapped values"
+    },
+    {
+      "table": "enrolments",
+      "action": "constraint",
+      "column": "enrolled_at",
+      "rows_affected": 6,
+      "policy": "future registration dates to null",
+      "note": ""
+    },
+    {
+      "table": "enrolments",
+      "action": "deduplicate",
+      "column": "enrolment_id",
+      "rows_affected": 236,
+      "policy": "keep first occurrence",
+      "note": "enrolment feed replay"
+    },
+    {
+      "table": "enrolments",
+      "action": "quarantine_row",
+      "column": "student_id",
+      "rows_affected": 14,
+      "policy": "row removed to quarantine",
+      "note": "student no longer exists in the SIS"
+    },
+    {
+      "table": "assessments",
+      "action": "constraint",
+      "column": "score",
+      "rows_affected": 38,
+      "policy": "cap at max_score",
+      "note": "bonus marks keyed above the maximum"
+    },
+    {
+      "table": "assessments",
+      "action": "constraint",
+      "column": "days_late",
+      "rows_affected": 25,
+      "policy": "negative lateness to zero",
+      "note": ""
+    },
+    {
+      "table": "assessments",
+      "action": "deduplicate",
+      "column": "assessment_id",
+      "rows_affected": 468,
+      "policy": "keep the row with a mark",
+      "note": "assessment feed replay"
+    },
+    {
+      "table": "assessments",
+      "action": "quarantine_row",
+      "column": "enrolment_id",
+      "rows_affected": 56,
+      "policy": "row removed to quarantine",
+      "note": "parent enrolment quarantined"
+    },
+    {
+      "table": "attendance",
+      "action": "constraint",
+      "column": "sessions_attended",
+      "rows_affected": 21,
+      "policy": "coerce and clip to business range",
+      "note": ""
+    },
+    {
+      "table": "attendance",
+      "action": "deduplicate",
+      "column": "attendance_id",
+      "rows_affected": 591,
+      "policy": "keep first occurrence",
+      "note": "export replay"
+    },
+    {
+      "table": "attendance",
+      "action": "constraint",
+      "column": "sessions_attended",
+      "rows_affected": 470,
+      "policy": "cap at scheduled sessions",
+      "note": "register over-count"
+    },
+    {
+      "table": "attendance",
+      "action": "derive",
+      "column": "attendance_rate",
+      "rows_affected": 118146,
+      "policy": "recompute attended / scheduled",
+      "note": "single source of truth"
+    },
+    {
+      "table": "lms_events",
+      "action": "constraint",
+      "column": "active_days",
+      "rows_affected": 20,
+      "policy": "coerce and clip to business range",
+      "note": ""
+    },
+    {
+      "table": "lms_events",
+      "action": "constraint",
+      "column": "video_minutes",
+      "rows_affected": 15,
+      "policy": "coerce and clip to business range",
+      "note": ""
+    },
+    {
+      "table": "lms_events",
+      "action": "deduplicate",
+      "column": "event_id",
+      "rows_affected": 1181,
+      "policy": "keep first occurrence",
+      "note": "export replay"
+    },
+    {
+      "table": "lms_events",
+      "action": "quarantine_row",
+      "column": "student_id",
+      "rows_affected": 12,
+      "policy": "row removed to quarantine",
+      "note": "LMS/SIS account deleted"
+    },
+    {
+      "table": "advising_sessions",
+      "action": "normalize_text",
+      "column": "notes",
+      "rows_affected": 289,
+      "policy": "strip markup and emoji, placeholder for empty",
+      "note": "advisor notes pasted from the web editor"
+    },
+    {
+      "table": "advising_sessions",
+      "action": "deduplicate",
+      "column": "session_id",
+      "rows_affected": 36,
+      "policy": "keep first occurrence",
+      "note": "double-booked session"
+    },
+    {
+      "table": "support_tickets",
+      "action": "constraint",
+      "column": "satisfaction",
+      "rows_affected": 65,
+      "policy": "clip to the 1-5 scale",
+      "note": "legacy 0-6 survey values"
+    },
+    {
+      "table": "support_tickets",
+      "action": "deduplicate",
+      "column": "ticket_id",
+      "rows_affected": 72,
+      "policy": "keep first occurrence",
+      "note": "helpdesk retry"
+    },
+    {
+      "table": "finance",
+      "action": "constraint",
+      "column": "amount_paid",
+      "rows_affected": 169,
+      "policy": "cap at tuition net of scholarships",
+      "note": "payment posted to the wrong term"
+    },
+    {
+      "table": "finance",
+      "action": "constraint",
+      "column": "days_late_payment",
+      "rows_affected": 10,
+      "policy": "negative lateness to zero",
+      "note": ""
+    }
+  ]
+}

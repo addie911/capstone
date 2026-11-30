@@ -86,7 +86,7 @@ class ModelRegistry:
             self.root / LATEST_POINTER,
         )
         # Keep a copy at a stable path for simple deployments and graders.
-        shutil.copyfile(model_path, self.root / "churn_pipeline.joblib")
+        shutil.copyfile(model_path, self.root / "risk_model.joblib")
         write_json(manifest, self.root / "model_manifest.json")
         return ModelBundle(pipeline=pipeline, manifest=manifest, path=model_path)
 

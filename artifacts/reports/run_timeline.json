@@ -1,0 +1,75 @@
+{
+  "started_at": "2026-11-30T16:21:28+00:00",
+  "stages": {
+    "ingest": {
+      "snapshot_id": "2026-04-24-r2",
+      "rows": {
+        "advising_sessions": 7150,
+        "assessments": 117592,
+        "attendance": 118737,
+        "courses": 120,
+        "enrolments": 29750,
+        "finance": 8439,
+        "lms_events": 119327,
+        "programs": 10,
+        "students": 3060,
+        "support_tickets": 7307,
+        "term_outcomes": 8439
+      },
+      "seconds": 12.13,
+      "api": {
+        "requests": 429,
+        "pages": 427,
+        "duration_seconds": 7.215,
+        "rows_per_table": {
+          "advising_sessions": 7150,
+          "assessments": 117592,
+          "attendance": 118737,
+          "courses": 120,
+          "enrolments": 29750,
+          "finance": 8439,
+          "lms_events": 119327,
+          "programs": 10,
+          "students": 3060,
+          "support_tickets": 7307,
+          "term_outcomes": 8439
+        }
+      }
+    },
+    "quality": {
+      "raw_score": 77.88,
+      "clean_score": 100.0,
+      "quarantine_rows": 68,
+      "seconds": 4.58
+    },
+    "eda": {
+      "report": "C:\\Users\\USER\\Documents\\Default Project\\artifacts\\reports\\eda_report.html",
+      "figures": 13,
+      "seconds": 4.21
+    },
+    "features": {
+      "rows": 8439,
+      "features": 65,
+      "positive_rate": 0.1779,
+      "seconds": 0.38
+    },
+    "train": {
+      "model_version": "v1.0.0",
+      "algorithm": "random_forest",
+      "threshold": 0.25,
+      "calibration": "sigmoid",
+      "pr_auc": 0.9345,
+      "roc_auc": 0.9689,
+      "brier": 0.0382,
+      "precision": 0.8072,
+      "recall": 0.8855,
+      "f2": 0.8686,
+      "precision_at_capacity": 0.9867,
+      "recall_at_capacity": 0.652,
+      "duration_seconds": 75.9,
+      "seconds": 76.87
+    }
+  },
+  "finished_at": "2026-11-30T16:23:07+00:00",
+  "snapshot": "2026-04-24-r2"
+}

@@ -1,0 +1,4514 @@
+{
+  "generated_at": "2026-11-30T21:51:47",
+  "snapshot_date": "2026-04-24",
+  "terms": [
+    "2024-Fall",
+    "2025-Spring",
+    "2025-Fall",
+    "2026-Spring"
+  ],
+  "tables": {
+    "programs": {
+      "table": "programs",
+      "rows": 10,
+      "columns": 7,
+      "memory_mb": 0.001,
+      "duplicate_rows": 0,
+      "null_cells": 0,
+      "null_rate": 0.0,
+      "column_profiles": [
+        {
+          "table": "programs",
+          "column": "program_id",
+          "dtype": "str",
+          "non_null": 10,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 10,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "P01",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "P02",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "P03",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "P04",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "P05",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "P06",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "P07",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "P08",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "P09",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "P10",
+              "count": 1,
+              "share": 0.1
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "programs",
+          "column": "program_name",
+          "dtype": "string",
+          "non_null": 10,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 10,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "BSc Computer Science",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "BSc Data Science & Analytics",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "BSc Software Engineering",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "BSc Business Administration",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "BSc Accounting & Finance",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "BSc Psychology",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "BSc Nursing",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "BSc Public Health",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "BA Education Studies",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "BA Communication & Media",
+              "count": 1,
+              "share": 0.1
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "programs",
+          "column": "faculty",
+          "dtype": "str",
+          "non_null": 10,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Computing & Engineering",
+              "count": 3,
+              "share": 0.3
+            },
+            {
+              "value": "Health & Social Sciences",
+              "count": 3,
+              "share": 0.3
+            },
+            {
+              "value": "Business & Economics",
+              "count": 2,
+              "share": 0.2
+            },
+            {
+              "value": "Education & Humanities",
+              "count": 2,
+              "share": 0.2
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "programs",
+          "column": "level",
+          "dtype": "str",
+          "non_null": 10,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 1,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Undergraduate",
+              "count": 10,
+              "share": 1.0
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "programs",
+          "column": "duration_years",
+          "dtype": "Int64",
+          "non_null": 10,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 1,
+          "min": 3.0,
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "std": 0.0,
+          "top_values": [
+            {
+              "value": "3",
+              "count": 10,
+              "share": 1.0
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "programs",
+          "column": "core_course_count",
+          "dtype": "Int64",
+          "non_null": 10,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": 7.0,
+          "max": 8.0,
+          "mean": 7.6,
+          "median": 8.0,
+          "std": 0.489898,
+          "top_values": [
+            {
+              "value": "8",
+              "count": 6,
+              "share": 0.6
+            },
+            {
+              "value": "7",
+              "count": 4,
+              "share": 0.4
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "programs",
+          "column": "entry_difficulty",
+          "dtype": "float64",
+          "non_null": 10,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 10,
+          "min": 0.34,
+          "max": 0.62,
+          "mean": 0.483,
+          "median": 0.48,
+          "std": 0.097985,
+          "top_values": [
+            {
+              "value": "0.62",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "0.58",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "0.55",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "0.4",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "0.52",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "0.44",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "0.6",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "0.42",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "0.36",
+              "count": 1,
+              "share": 0.1
+            },
+            {
+              "value": "0.34",
+              "count": 1,
+              "share": 0.1
+            }
+          ],
+          "example": null
+        }
+      ]
+    },
+    "courses": {
+      "table": "courses",
+      "rows": 120,
+      "columns": 9,
+      "memory_mb": 0.013,
+      "duplicate_rows": 0,
+      "null_cells": 0,
+      "null_rate": 0.0,
+      "column_profiles": [
+        {
+          "table": "courses",
+          "column": "course_id",
+          "dtype": "str",
+          "non_null": 120,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 120,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "P01-C01"
+        },
+        {
+          "table": "courses",
+          "column": "program_id",
+          "dtype": "str",
+          "non_null": 120,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 10,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "P01",
+              "count": 12,
+              "share": 0.1
+            },
+            {
+              "value": "P02",
+              "count": 12,
+              "share": 0.1
+            },
+            {
+              "value": "P03",
+              "count": 12,
+              "share": 0.1
+            },
+            {
+              "value": "P04",
+              "count": 12,
+              "share": 0.1
+            },
+            {
+              "value": "P05",
+              "count": 12,
+              "share": 0.1
+            },
+            {
+              "value": "P06",
+              "count": 12,
+              "share": 0.1
+            },
+            {
+              "value": "P07",
+              "count": 12,
+              "share": 0.1
+            },
+            {
+              "value": "P08",
+              "count": 12,
+              "share": 0.1
+            },
+            {
+              "value": "P09",
+              "count": 12,
+              "share": 0.1
+            },
+            {
+              "value": "P10",
+              "count": 12,
+              "share": 0.1
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "courses",
+          "column": "course_code",
+          "dtype": "int64",
+          "non_null": 120,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 120,
+          "min": 110001.0,
+          "max": 1030012.0,
+          "mean": 570006.5,
+          "median": 570006.5,
+          "std": 287344.253487,
+          "top_values": [],
+          "example": "110001"
+        },
+        {
+          "table": "courses",
+          "column": "course_title",
+          "dtype": "string",
+          "non_null": 120,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 120,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "Foundations of Computing"
+        },
+        {
+          "table": "courses",
+          "column": "credits",
+          "dtype": "Int64",
+          "non_null": 120,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": 15.0,
+          "max": 20.0,
+          "mean": 18.333333,
+          "median": 20.0,
+          "std": 2.357023,
+          "top_values": [
+            {
+              "value": "20",
+              "count": 80,
+              "share": 0.6667
+            },
+            {
+              "value": "15",
+              "count": 40,
+              "share": 0.3333
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "courses",
+          "column": "level",
+          "dtype": "Int64",
+          "non_null": 120,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 3,
+          "min": 100.0,
+          "max": 300.0,
+          "mean": 200.0,
+          "median": 200.0,
+          "std": 81.649658,
+          "top_values": [
+            {
+              "value": "100",
+              "count": 40,
+              "share": 0.3333
+            },
+            {
+              "value": "200",
+              "count": 40,
+              "share": 0.3333
+            },
+            {
+              "value": "300",
+              "count": 40,
+              "share": 0.3333
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "courses",
+          "column": "is_core",
+          "dtype": "boolean",
+          "non_null": 120,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "True",
+              "count": 76,
+              "share": 0.6333
+            },
+            {
+              "value": "False",
+              "count": 44,
+              "share": 0.3667
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "courses",
+          "column": "term_offered",
+          "dtype": "str",
+          "non_null": 120,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Both",
+              "count": 80,
+              "share": 0.6667
+            },
+            {
+              "value": "Fall",
+              "count": 40,
+              "share": 0.3333
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "courses",
+          "column": "typical_class_size",
+          "dtype": "Int64",
+          "non_null": 120,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 12,
+          "min": 29.0,
+          "max": 77.0,
+          "mean": 50.583333,
+          "median": 49.5,
+          "std": 14.008678,
+          "top_values": [
+            {
+              "value": "35",
+              "count": 10,
+              "share": 0.0833
+            },
+            {
+              "value": "42",
+              "count": 10,
+              "share": 0.0833
+            },
+            {
+              "value": "49",
+              "count": 10,
+              "share": 0.0833
+            },
+            {
+              "value": "56",
+              "count": 10,
+              "share": 0.0833
+            },
+            {
+              "value": "63",
+              "count": 10,
+              "share": 0.0833
+            },
+            {
+              "value": "70",
+              "count": 10,
+              "share": 0.0833
+            },
+            {
+              "value": "77",
+              "count": 10,
+              "share": 0.0833
+            },
+            {
+              "value": "29",
+              "count": 10,
+              "share": 0.0833
+            },
+            {
+              "value": "36",
+              "count": 10,
+              "share": 0.0833
+            },
+            {
+              "value": "43",
+              "count": 10,
+              "share": 0.0833
+            }
+          ],
+          "example": null
+        }
+      ]
+    },
+    "students": {
+      "table": "students",
+      "rows": 3000,
+      "columns": 25,
+      "memory_mb": 0.95,
+      "duplicate_rows": 0,
+      "null_cells": 372,
+      "null_rate": 0.00496,
+      "column_profiles": [
+        {
+          "table": "students",
+          "column": "student_id",
+          "dtype": "string",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 3000,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "NSU-2024-00010"
+        },
+        {
+          "table": "students",
+          "column": "first_name",
+          "dtype": "string",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 60,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "Ben"
+        },
+        {
+          "table": "students",
+          "column": "last_name",
+          "dtype": "string",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 57,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "Silva"
+        },
+        {
+          "table": "students",
+          "column": "email",
+          "dtype": "string",
+          "non_null": 2841,
+          "nulls": 159,
+          "null_rate": 0.053,
+          "unique": 2841,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "b.silva0010@students.northfield.ac.uk"
+        },
+        {
+          "table": "students",
+          "column": "phone",
+          "dtype": "string",
+          "non_null": 2805,
+          "nulls": 195,
+          "null_rate": 0.065,
+          "unique": 2782,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "+447616911934"
+        },
+        {
+          "table": "students",
+          "column": "birth_date",
+          "dtype": "datetime64[us]",
+          "non_null": 2988,
+          "nulls": 12,
+          "null_rate": 0.004,
+          "unique": 1341,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "2006-05-09 00:00:00"
+        },
+        {
+          "table": "students",
+          "column": "gender",
+          "dtype": "string",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Female",
+              "count": 1511,
+              "share": 0.5037
+            },
+            {
+              "value": "Male",
+              "count": 1365,
+              "share": 0.455
+            },
+            {
+              "value": "Non-binary",
+              "count": 84,
+              "share": 0.028
+            },
+            {
+              "value": "Prefer not to say",
+              "count": 40,
+              "share": 0.0133
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "city",
+          "dtype": "string",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 20,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Larkspur",
+              "count": 171,
+              "share": 0.057
+            },
+            {
+              "value": "Riverton",
+              "count": 164,
+              "share": 0.0547
+            },
+            {
+              "value": "Brightwater",
+              "count": 158,
+              "share": 0.0527
+            },
+            {
+              "value": "Fairhaven",
+              "count": 157,
+              "share": 0.0523
+            },
+            {
+              "value": "Saltmarsh",
+              "count": 156,
+              "share": 0.052
+            },
+            {
+              "value": "Brookhollow",
+              "count": 154,
+              "share": 0.0513
+            },
+            {
+              "value": "Stonewick",
+              "count": 153,
+              "share": 0.051
+            },
+            {
+              "value": "Ashford",
+              "count": 152,
+              "share": 0.0507
+            },
+            {
+              "value": "Willowdale",
+              "count": 152,
+              "share": 0.0507
+            },
+            {
+              "value": "Greybridge",
+              "count": 151,
+              "share": 0.0503
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "region",
+          "dtype": "str",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 5,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Northshire",
+              "count": 625,
+              "share": 0.2083
+            },
+            {
+              "value": "Westmarch",
+              "count": 603,
+              "share": 0.201
+            },
+            {
+              "value": "Eastvale",
+              "count": 597,
+              "share": 0.199
+            },
+            {
+              "value": "Highfield",
+              "count": 594,
+              "share": 0.198
+            },
+            {
+              "value": "Southgate",
+              "count": 581,
+              "share": 0.1937
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "country",
+          "dtype": "str",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 12,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "United Kingdom",
+              "count": 2356,
+              "share": 0.7853
+            },
+            {
+              "value": "Nigeria",
+              "count": 71,
+              "share": 0.0237
+            },
+            {
+              "value": "Malaysia",
+              "count": 67,
+              "share": 0.0223
+            },
+            {
+              "value": "Ghana",
+              "count": 63,
+              "share": 0.021
+            },
+            {
+              "value": "Kenya",
+              "count": 61,
+              "share": 0.0203
+            },
+            {
+              "value": "Poland",
+              "count": 60,
+              "share": 0.02
+            },
+            {
+              "value": "Pakistan",
+              "count": 57,
+              "share": 0.019
+            },
+            {
+              "value": "India",
+              "count": 55,
+              "share": 0.0183
+            },
+            {
+              "value": "Germany",
+              "count": 55,
+              "share": 0.0183
+            },
+            {
+              "value": "Brazil",
+              "count": 54,
+              "share": 0.018
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "is_international",
+          "dtype": "boolean",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "False",
+              "count": 2356,
+              "share": 0.7853
+            },
+            {
+              "value": "True",
+              "count": 644,
+              "share": 0.2147
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "program_id",
+          "dtype": "string",
+          "non_null": 2994,
+          "nulls": 6,
+          "null_rate": 0.002,
+          "unique": 10,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "P01",
+              "count": 483,
+              "share": 0.161
+            },
+            {
+              "value": "P04",
+              "count": 420,
+              "share": 0.14
+            },
+            {
+              "value": "P02",
+              "count": 411,
+              "share": 0.137
+            },
+            {
+              "value": "P06",
+              "count": 368,
+              "share": 0.1227
+            },
+            {
+              "value": "P03",
+              "count": 293,
+              "share": 0.0977
+            },
+            {
+              "value": "P05",
+              "count": 271,
+              "share": 0.0903
+            },
+            {
+              "value": "P07",
+              "count": 234,
+              "share": 0.078
+            },
+            {
+              "value": "P09",
+              "count": 191,
+              "share": 0.0637
+            },
+            {
+              "value": "P08",
+              "count": 188,
+              "share": 0.0627
+            },
+            {
+              "value": "P10",
+              "count": 135,
+              "share": 0.045
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "entry_term",
+          "dtype": "string",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "2024-Fall",
+              "count": 1699,
+              "share": 0.5663
+            },
+            {
+              "value": "2025-Fall",
+              "count": 740,
+              "share": 0.2467
+            },
+            {
+              "value": "2025-Spring",
+              "count": 281,
+              "share": 0.0937
+            },
+            {
+              "value": "2026-Spring",
+              "count": 280,
+              "share": 0.0933
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "entry_mode",
+          "dtype": "string",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Direct",
+              "count": 1970,
+              "share": 0.6567
+            },
+            {
+              "value": "International",
+              "count": 630,
+              "share": 0.21
+            },
+            {
+              "value": "Transfer",
+              "count": 288,
+              "share": 0.096
+            },
+            {
+              "value": "Mature",
+              "count": 112,
+              "share": 0.0373
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "first_generation",
+          "dtype": "boolean",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "False",
+              "count": 1983,
+              "share": 0.661
+            },
+            {
+              "value": "True",
+              "count": 1017,
+              "share": 0.339
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "scholarship",
+          "dtype": "string",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "None",
+              "count": 1823,
+              "share": 0.6077
+            },
+            {
+              "value": "Merit",
+              "count": 579,
+              "share": 0.193
+            },
+            {
+              "value": "Need-based",
+              "count": 428,
+              "share": 0.1427
+            },
+            {
+              "value": "Sports",
+              "count": 170,
+              "share": 0.0567
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "accommodation",
+          "dtype": "string",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 3,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "On-campus",
+              "count": 1282,
+              "share": 0.4273
+            },
+            {
+              "value": "Off-campus",
+              "count": 991,
+              "share": 0.3303
+            },
+            {
+              "value": "Commuting",
+              "count": 727,
+              "share": 0.2423
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "has_disability",
+          "dtype": "boolean",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "False",
+              "count": 2756,
+              "share": 0.9187
+            },
+            {
+              "value": "True",
+              "count": 244,
+              "share": 0.0813
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "prior_gpa",
+          "dtype": "float64",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 221,
+          "min": 0.0,
+          "max": 4.0,
+          "mean": 2.97821,
+          "median": 2.98,
+          "std": 0.439174,
+          "top_values": [],
+          "example": "1.89"
+        },
+        {
+          "table": "students",
+          "column": "age_at_entry",
+          "dtype": "Int64",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 28,
+          "min": 18.0,
+          "max": 45.0,
+          "mean": 19.499667,
+          "median": 19.0,
+          "std": 3.382898,
+          "top_values": [],
+          "example": "18"
+        },
+        {
+          "table": "students",
+          "column": "advisor_id",
+          "dtype": "str",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 40,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "ADV-23"
+        },
+        {
+          "table": "students",
+          "column": "record_updated_at",
+          "dtype": "datetime64[ns]",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2929,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "2026-04-24 00:00:00"
+        },
+        {
+          "table": "students",
+          "column": "email_missing",
+          "dtype": "boolean",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "False",
+              "count": 2841,
+              "share": 0.947
+            },
+            {
+              "value": "True",
+              "count": 159,
+              "share": 0.053
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "phone_missing",
+          "dtype": "boolean",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "False",
+              "count": 2805,
+              "share": 0.935
+            },
+            {
+              "value": "True",
+              "count": 195,
+              "share": 0.065
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "students",
+          "column": "program_missing",
+          "dtype": "boolean",
+          "non_null": 3000,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "False",
+              "count": 2994,
+              "share": 0.998
+            },
+            {
+              "value": "True",
+              "count": 6,
+              "share": 0.002
+            }
+          ],
+          "example": null
+        }
+      ]
+    },
+    "enrolments": {
+      "table": "enrolments",
+      "rows": 29500,
+      "columns": 10,
+      "memory_mb": 3.677,
+      "duplicate_rows": 0,
+      "null_cells": 6,
+      "null_rate": 2e-05,
+      "column_profiles": [
+        {
+          "table": "enrolments",
+          "column": "enrolment_id",
+          "dtype": "string",
+          "non_null": 29500,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 29500,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "ENR-000001"
+        },
+        {
+          "table": "enrolments",
+          "column": "student_id",
+          "dtype": "string",
+          "non_null": 29500,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 3000,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "NSU-2026-00001"
+        },
+        {
+          "table": "enrolments",
+          "column": "course_id",
+          "dtype": "string",
+          "non_null": 29500,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 120,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "P09-C02"
+        },
+        {
+          "table": "enrolments",
+          "column": "term_name",
+          "dtype": "string",
+          "non_null": 29500,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "2026-Spring",
+              "count": 8561,
+              "share": 0.2902
+            },
+            {
+              "value": "2025-Fall",
+              "count": 8442,
+              "share": 0.2862
+            },
+            {
+              "value": "2025-Spring",
+              "count": 6544,
+              "share": 0.2218
+            },
+            {
+              "value": "2024-Fall",
+              "count": 5953,
+              "share": 0.2018
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "enrolments",
+          "column": "term_start_date",
+          "dtype": "datetime64[us]",
+          "non_null": 29500,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "2026-01-12",
+              "count": 8561,
+              "share": 0.2902
+            },
+            {
+              "value": "2025-09-01",
+              "count": 8442,
+              "share": 0.2862
+            },
+            {
+              "value": "2025-01-13",
+              "count": 6544,
+              "share": 0.2218
+            },
+            {
+              "value": "2024-09-02",
+              "count": 5953,
+              "share": 0.2018
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "enrolments",
+          "column": "census_date",
+          "dtype": "datetime64[us]",
+          "non_null": 29500,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "2026-02-22",
+              "count": 8561,
+              "share": 0.2902
+            },
+            {
+              "value": "2025-10-12",
+              "count": 8442,
+              "share": 0.2862
+            },
+            {
+              "value": "2025-02-23",
+              "count": 6544,
+              "share": 0.2218
+            },
+            {
+              "value": "2024-10-13",
+              "count": 5953,
+              "share": 0.2018
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "enrolments",
+          "column": "enrolled_at",
+          "dtype": "datetime64[us]",
+          "non_null": 29494,
+          "nulls": 6,
+          "null_rate": 0.0002,
+          "unique": 152,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "2025-12-04 00:00:00"
+        },
+        {
+          "table": "enrolments",
+          "column": "status",
+          "dtype": "string",
+          "non_null": 29500,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Completed",
+              "count": 28717,
+              "share": 0.9735
+            },
+            {
+              "value": "Withdrawn",
+              "count": 783,
+              "share": 0.0265
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "enrolments",
+          "column": "is_core",
+          "dtype": "bool",
+          "non_null": 29500,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "True",
+              "count": 20255,
+              "share": 0.6866
+            },
+            {
+              "value": "False",
+              "count": 9245,
+              "share": 0.3134
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "enrolments",
+          "column": "credits",
+          "dtype": "Int64",
+          "non_null": 29500,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": 15.0,
+          "max": 20.0,
+          "mean": 19.262881,
+          "median": 20.0,
+          "std": 1.772639,
+          "top_values": [
+            {
+              "value": "20",
+              "count": 25151,
+              "share": 0.8526
+            },
+            {
+              "value": "15",
+              "count": 4349,
+              "share": 0.1474
+            }
+          ],
+          "example": null
+        }
+      ]
+    },
+    "assessments": {
+      "table": "assessments",
+      "rows": 117068,
+      "columns": 9,
+      "memory_mb": 11.927,
+      "duplicate_rows": 0,
+      "null_cells": 2340,
+      "null_rate": 0.00222,
+      "column_profiles": [
+        {
+          "table": "assessments",
+          "column": "assessment_id",
+          "dtype": "string",
+          "non_null": 117068,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 117068,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "ASM-0000001"
+        },
+        {
+          "table": "assessments",
+          "column": "enrolment_id",
+          "dtype": "string",
+          "non_null": 117068,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 29500,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "ENR-000001"
+        },
+        {
+          "table": "assessments",
+          "column": "assessment_type",
+          "dtype": "str",
+          "non_null": 117068,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Quiz",
+              "count": 29500,
+              "share": 0.252
+            },
+            {
+              "value": "Assignment",
+              "count": 29500,
+              "share": 0.252
+            },
+            {
+              "value": "Midterm",
+              "count": 29168,
+              "share": 0.2492
+            },
+            {
+              "value": "Final",
+              "count": 28900,
+              "share": 0.2469
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "assessments",
+          "column": "week",
+          "dtype": "Int64",
+          "non_null": 117068,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": 3.0,
+          "max": 14.0,
+          "mean": 7.216114,
+          "median": 5.0,
+          "std": 4.133944,
+          "top_values": [
+            {
+              "value": "3",
+              "count": 29500,
+              "share": 0.252
+            },
+            {
+              "value": "5",
+              "count": 29500,
+              "share": 0.252
+            },
+            {
+              "value": "7",
+              "count": 29168,
+              "share": 0.2492
+            },
+            {
+              "value": "14",
+              "count": 28900,
+              "share": 0.2469
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "assessments",
+          "column": "weight",
+          "dtype": "float64",
+          "non_null": 117068,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 3,
+          "min": 0.15,
+          "max": 0.35,
+          "mean": 0.249487,
+          "median": 0.25,
+          "std": 0.070628,
+          "top_values": [
+            {
+              "value": "0.25",
+              "count": 58668,
+              "share": 0.5011
+            },
+            {
+              "value": "0.15",
+              "count": 29500,
+              "share": 0.252
+            },
+            {
+              "value": "0.35",
+              "count": 28900,
+              "share": 0.2469
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "assessments",
+          "column": "score",
+          "dtype": "float64",
+          "non_null": 114728,
+          "nulls": 2340,
+          "null_rate": 0.01999,
+          "unique": 1001,
+          "min": 0.0,
+          "max": 100.0,
+          "mean": 56.184835,
+          "median": 61.4,
+          "std": 30.476707,
+          "top_values": [],
+          "example": "19.7"
+        },
+        {
+          "table": "assessments",
+          "column": "max_score",
+          "dtype": "float64",
+          "non_null": 117068,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": 20.0,
+          "max": 100.0,
+          "mean": 79.840776,
+          "median": 100.0,
+          "std": 34.732457,
+          "top_values": [
+            {
+              "value": "100.0",
+              "count": 87568,
+              "share": 0.748
+            },
+            {
+              "value": "20.0",
+              "count": 29500,
+              "share": 0.252
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "assessments",
+          "column": "submitted_at",
+          "dtype": "datetime64[us]",
+          "non_null": 117068,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 64,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "2026-02-01 00:00:00"
+        },
+        {
+          "table": "assessments",
+          "column": "days_late",
+          "dtype": "Int64",
+          "non_null": 117068,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 0.350036,
+          "median": 0.0,
+          "std": 0.832518,
+          "top_values": [
+            {
+              "value": "0",
+              "count": 96534,
+              "share": 0.8246
+            },
+            {
+              "value": "1",
+              "count": 6898,
+              "share": 0.0589
+            },
+            {
+              "value": "2",
+              "count": 6828,
+              "share": 0.0583
+            },
+            {
+              "value": "3",
+              "count": 6808,
+              "share": 0.0582
+            }
+          ],
+          "example": null
+        }
+      ]
+    },
+    "attendance": {
+      "table": "attendance",
+      "rows": 118146,
+      "columns": 7,
+      "memory_mb": 11.153,
+      "duplicate_rows": 0,
+      "null_cells": 0,
+      "null_rate": 0.0,
+      "column_profiles": [
+        {
+          "table": "attendance",
+          "column": "attendance_id",
+          "dtype": "str",
+          "non_null": 118146,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 118146,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "ATT-0000001"
+        },
+        {
+          "table": "attendance",
+          "column": "student_id",
+          "dtype": "string",
+          "non_null": 118146,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 3000,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "NSU-2026-00001"
+        },
+        {
+          "table": "attendance",
+          "column": "term_name",
+          "dtype": "string",
+          "non_null": 118146,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "2026-Spring",
+              "count": 34370,
+              "share": 0.2909
+            },
+            {
+              "value": "2025-Fall",
+              "count": 33726,
+              "share": 0.2855
+            },
+            {
+              "value": "2025-Spring",
+              "count": 26264,
+              "share": 0.2223
+            },
+            {
+              "value": "2024-Fall",
+              "count": 23786,
+              "share": 0.2013
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "attendance",
+          "column": "week",
+          "dtype": "Int64",
+          "non_null": 118146,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 14,
+          "min": 1.0,
+          "max": 14.0,
+          "mean": 7.5,
+          "median": 7.5,
+          "std": 4.031129,
+          "top_values": [
+            {
+              "value": "1",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "2",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "3",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "4",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "5",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "6",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "7",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "8",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "9",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "10",
+              "count": 8439,
+              "share": 0.0714
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "attendance",
+          "column": "sessions_scheduled",
+          "dtype": "Int64",
+          "non_null": 118146,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 3,
+          "min": 3.0,
+          "max": 5.0,
+          "mean": 3.997393,
+          "median": 4.0,
+          "std": 0.814021,
+          "top_values": [
+            {
+              "value": "4",
+              "count": 39858,
+              "share": 0.3374
+            },
+            {
+              "value": "3",
+              "count": 39298,
+              "share": 0.3326
+            },
+            {
+              "value": "5",
+              "count": 38990,
+              "share": 0.33
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "attendance",
+          "column": "sessions_attended",
+          "dtype": "Int64",
+          "non_null": 118146,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 6,
+          "min": 0.0,
+          "max": 5.0,
+          "mean": 3.219043,
+          "median": 3.0,
+          "std": 1.268409,
+          "top_values": [
+            {
+              "value": "3",
+              "count": 38429,
+              "share": 0.3253
+            },
+            {
+              "value": "4",
+              "count": 31189,
+              "share": 0.264
+            },
+            {
+              "value": "5",
+              "count": 19766,
+              "share": 0.1673
+            },
+            {
+              "value": "2",
+              "count": 16929,
+              "share": 0.1433
+            },
+            {
+              "value": "1",
+              "count": 7586,
+              "share": 0.0642
+            },
+            {
+              "value": "0",
+              "count": 4247,
+              "share": 0.0359
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "attendance",
+          "column": "attendance_rate",
+          "dtype": "float64",
+          "non_null": 118146,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 11,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.805146,
+          "median": 1.0,
+          "std": 0.270603,
+          "top_values": [
+            {
+              "value": "1.0",
+              "count": 65971,
+              "share": 0.5584
+            },
+            {
+              "value": "0.667",
+              "count": 9476,
+              "share": 0.0802
+            },
+            {
+              "value": "0.75",
+              "count": 9285,
+              "share": 0.0786
+            },
+            {
+              "value": "0.8",
+              "count": 8908,
+              "share": 0.0754
+            },
+            {
+              "value": "0.6",
+              "count": 5220,
+              "share": 0.0442
+            },
+            {
+              "value": "0.5",
+              "count": 4656,
+              "share": 0.0394
+            },
+            {
+              "value": "0.0",
+              "count": 4247,
+              "share": 0.0359
+            },
+            {
+              "value": "0.333",
+              "count": 4040,
+              "share": 0.0342
+            },
+            {
+              "value": "0.4",
+              "count": 2797,
+              "share": 0.0237
+            },
+            {
+              "value": "0.25",
+              "count": 2196,
+              "share": 0.0186
+            }
+          ],
+          "example": null
+        }
+      ]
+    },
+    "lms_events": {
+      "table": "lms_events",
+      "rows": 118134,
+      "columns": 10,
+      "memory_mb": 14.342,
+      "duplicate_rows": 0,
+      "null_cells": 0,
+      "null_rate": 0.0,
+      "column_profiles": [
+        {
+          "table": "lms_events",
+          "column": "event_id",
+          "dtype": "str",
+          "non_null": 118134,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 118134,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "LMS-0000001"
+        },
+        {
+          "table": "lms_events",
+          "column": "student_id",
+          "dtype": "string",
+          "non_null": 118134,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 3000,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "NSU-2026-00001"
+        },
+        {
+          "table": "lms_events",
+          "column": "term_name",
+          "dtype": "string",
+          "non_null": 118134,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "2026-Spring",
+              "count": 34366,
+              "share": 0.2909
+            },
+            {
+              "value": "2025-Fall",
+              "count": 33723,
+              "share": 0.2855
+            },
+            {
+              "value": "2025-Spring",
+              "count": 26261,
+              "share": 0.2223
+            },
+            {
+              "value": "2024-Fall",
+              "count": 23784,
+              "share": 0.2013
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "lms_events",
+          "column": "week",
+          "dtype": "Int64",
+          "non_null": 118134,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 14,
+          "min": 1.0,
+          "max": 14.0,
+          "mean": 7.499966,
+          "median": 7.5,
+          "std": 4.03119,
+          "top_values": [
+            {
+              "value": "1",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "2",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "8",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "11",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "13",
+              "count": 8439,
+              "share": 0.0714
+            },
+            {
+              "value": "3",
+              "count": 8438,
+              "share": 0.0714
+            },
+            {
+              "value": "5",
+              "count": 8438,
+              "share": 0.0714
+            },
+            {
+              "value": "6",
+              "count": 8438,
+              "share": 0.0714
+            },
+            {
+              "value": "7",
+              "count": 8438,
+              "share": 0.0714
+            },
+            {
+              "value": "9",
+              "count": 8438,
+              "share": 0.0714
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "lms_events",
+          "column": "active_days",
+          "dtype": "Int64",
+          "non_null": 118134,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 8,
+          "min": 0.0,
+          "max": 7.0,
+          "mean": 4.694313,
+          "median": 5.0,
+          "std": 1.642815,
+          "top_values": [
+            {
+              "value": "5",
+              "count": 26486,
+              "share": 0.2242
+            },
+            {
+              "value": "6",
+              "count": 23217,
+              "share": 0.1965
+            },
+            {
+              "value": "4",
+              "count": 22358,
+              "share": 0.1893
+            },
+            {
+              "value": "7",
+              "count": 18194,
+              "share": 0.154
+            },
+            {
+              "value": "3",
+              "count": 15407,
+              "share": 0.1304
+            },
+            {
+              "value": "2",
+              "count": 8210,
+              "share": 0.0695
+            },
+            {
+              "value": "1",
+              "count": 3395,
+              "share": 0.0287
+            },
+            {
+              "value": "0",
+              "count": 867,
+              "share": 0.0073
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "lms_events",
+          "column": "video_minutes",
+          "dtype": "float64",
+          "non_null": 118134,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 1990,
+          "min": 0.0,
+          "max": 281.7,
+          "mean": 70.668091,
+          "median": 70.2,
+          "std": 38.821848,
+          "top_values": [],
+          "example": "126.7"
+        },
+        {
+          "table": "lms_events",
+          "column": "forum_posts",
+          "dtype": "Int64",
+          "non_null": 118134,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 12,
+          "min": 0.0,
+          "max": 11.0,
+          "mean": 1.179457,
+          "median": 1.0,
+          "std": 1.406319,
+          "top_values": [
+            {
+              "value": "0",
+              "count": 50453,
+              "share": 0.4271
+            },
+            {
+              "value": "1",
+              "count": 29829,
+              "share": 0.2525
+            },
+            {
+              "value": "2",
+              "count": 18734,
+              "share": 0.1586
+            },
+            {
+              "value": "3",
+              "count": 10293,
+              "share": 0.0871
+            },
+            {
+              "value": "4",
+              "count": 5150,
+              "share": 0.0436
+            },
+            {
+              "value": "5",
+              "count": 2269,
+              "share": 0.0192
+            },
+            {
+              "value": "6",
+              "count": 887,
+              "share": 0.0075
+            },
+            {
+              "value": "7",
+              "count": 341,
+              "share": 0.0029
+            },
+            {
+              "value": "8",
+              "count": 122,
+              "share": 0.001
+            },
+            {
+              "value": "9",
+              "count": 36,
+              "share": 0.0003
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "lms_events",
+          "column": "resource_views",
+          "dtype": "Int64",
+          "non_null": 118134,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 39,
+          "min": 0.0,
+          "max": 38.0,
+          "mean": 7.705868,
+          "median": 7.0,
+          "std": 5.358015,
+          "top_values": [],
+          "example": "10"
+        },
+        {
+          "table": "lms_events",
+          "column": "submissions_on_time",
+          "dtype": "Int64",
+          "non_null": 118134,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 3,
+          "min": 0.0,
+          "max": 2.0,
+          "mean": 1.60169,
+          "median": 2.0,
+          "std": 0.620677,
+          "top_values": [
+            {
+              "value": "2",
+              "count": 79679,
+              "share": 0.6745
+            },
+            {
+              "value": "1",
+              "count": 29856,
+              "share": 0.2527
+            },
+            {
+              "value": "0",
+              "count": 8599,
+              "share": 0.0728
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "lms_events",
+          "column": "submissions_late",
+          "dtype": "Int64",
+          "non_null": 118134,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.157254,
+          "median": 0.0,
+          "std": 0.36404,
+          "top_values": [
+            {
+              "value": "0",
+              "count": 99557,
+              "share": 0.8427
+            },
+            {
+              "value": "1",
+              "count": 18577,
+              "share": 0.1573
+            }
+          ],
+          "example": null
+        }
+      ]
+    },
+    "advising_sessions": {
+      "table": "advising_sessions",
+      "rows": 7114,
+      "columns": 9,
+      "memory_mb": 1.744,
+      "duplicate_rows": 0,
+      "null_cells": 0,
+      "null_rate": 0.0,
+      "column_profiles": [
+        {
+          "table": "advising_sessions",
+          "column": "session_id",
+          "dtype": "string",
+          "non_null": 7114,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 7114,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "SES-000001"
+        },
+        {
+          "table": "advising_sessions",
+          "column": "student_id",
+          "dtype": "string",
+          "non_null": 7114,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2304,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "NSU-2026-00001"
+        },
+        {
+          "table": "advising_sessions",
+          "column": "term_name",
+          "dtype": "str",
+          "non_null": 7114,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "2026-Spring",
+              "count": 2039,
+              "share": 0.2866
+            },
+            {
+              "value": "2025-Fall",
+              "count": 2038,
+              "share": 0.2865
+            },
+            {
+              "value": "2025-Spring",
+              "count": 1655,
+              "share": 0.2326
+            },
+            {
+              "value": "2024-Fall",
+              "count": 1382,
+              "share": 0.1943
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "advising_sessions",
+          "column": "session_date",
+          "dtype": "datetime64[us]",
+          "non_null": 7114,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 261,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "2026-02-27 00:00:00"
+        },
+        {
+          "table": "advising_sessions",
+          "column": "advisor_id",
+          "dtype": "str",
+          "non_null": 7114,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 40,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "ADV-39"
+        },
+        {
+          "table": "advising_sessions",
+          "column": "reason",
+          "dtype": "str",
+          "non_null": 7114,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 5,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Academic",
+              "count": 3438,
+              "share": 0.4833
+            },
+            {
+              "value": "Attendance",
+              "count": 1390,
+              "share": 0.1954
+            },
+            {
+              "value": "Financial",
+              "count": 882,
+              "share": 0.124
+            },
+            {
+              "value": "Personal",
+              "count": 875,
+              "share": 0.123
+            },
+            {
+              "value": "Career",
+              "count": 529,
+              "share": 0.0744
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "advising_sessions",
+          "column": "duration_min",
+          "dtype": "int64",
+          "non_null": 7114,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": 15.0,
+          "max": 45.0,
+          "mean": 28.010261,
+          "median": 30.0,
+          "std": 10.342805,
+          "top_values": [
+            {
+              "value": "30",
+              "count": 2826,
+              "share": 0.3972
+            },
+            {
+              "value": "15",
+              "count": 1445,
+              "share": 0.2031
+            },
+            {
+              "value": "45",
+              "count": 1438,
+              "share": 0.2021
+            },
+            {
+              "value": "20",
+              "count": 1405,
+              "share": 0.1975
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "advising_sessions",
+          "column": "mode",
+          "dtype": "str",
+          "non_null": 7114,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 3,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "In-person",
+              "count": 3878,
+              "share": 0.5451
+            },
+            {
+              "value": "Online",
+              "count": 2174,
+              "share": 0.3056
+            },
+            {
+              "value": "Phone",
+              "count": 1062,
+              "share": 0.1493
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "advising_sessions",
+          "column": "notes",
+          "dtype": "string",
+          "non_null": 7114,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 101,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "Student disclosed caring responsibilities at home; referred to the wellbeing service."
+        }
+      ]
+    },
+    "support_tickets": {
+      "table": "support_tickets",
+      "rows": 7235,
+      "columns": 10,
+      "memory_mb": 1.557,
+      "duplicate_rows": 0,
+      "null_cells": 868,
+      "null_rate": 0.012,
+      "column_profiles": [
+        {
+          "table": "support_tickets",
+          "column": "ticket_id",
+          "dtype": "string",
+          "non_null": 7235,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 7235,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "TKT-000001"
+        },
+        {
+          "table": "support_tickets",
+          "column": "student_id",
+          "dtype": "string",
+          "non_null": 7235,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2382,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "NSU-2026-00002"
+        },
+        {
+          "table": "support_tickets",
+          "column": "term_name",
+          "dtype": "string",
+          "non_null": 7235,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "2026-Spring",
+              "count": 2111,
+              "share": 0.2918
+            },
+            {
+              "value": "2025-Fall",
+              "count": 2097,
+              "share": 0.2898
+            },
+            {
+              "value": "2025-Spring",
+              "count": 1638,
+              "share": 0.2264
+            },
+            {
+              "value": "2024-Fall",
+              "count": 1389,
+              "share": 0.192
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "support_tickets",
+          "column": "created_at",
+          "dtype": "datetime64[us]",
+          "non_null": 7235,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 368,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "2026-01-23 00:00:00"
+        },
+        {
+          "table": "support_tickets",
+          "column": "category",
+          "dtype": "str",
+          "non_null": 7235,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 5,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Wellbeing",
+              "count": 2355,
+              "share": 0.3255
+            },
+            {
+              "value": "IT",
+              "count": 1560,
+              "share": 0.2156
+            },
+            {
+              "value": "Finance",
+              "count": 1481,
+              "share": 0.2047
+            },
+            {
+              "value": "Academic",
+              "count": 950,
+              "share": 0.1313
+            },
+            {
+              "value": "Accommodation",
+              "count": 889,
+              "share": 0.1229
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "support_tickets",
+          "column": "priority",
+          "dtype": "str",
+          "non_null": 7235,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Medium",
+              "count": 2932,
+              "share": 0.4053
+            },
+            {
+              "value": "Low",
+              "count": 2443,
+              "share": 0.3377
+            },
+            {
+              "value": "High",
+              "count": 1445,
+              "share": 0.1997
+            },
+            {
+              "value": "Urgent",
+              "count": 415,
+              "share": 0.0574
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "support_tickets",
+          "column": "status",
+          "dtype": "str",
+          "non_null": 7235,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Resolved",
+              "count": 3489,
+              "share": 0.4822
+            },
+            {
+              "value": "Closed",
+              "count": 2216,
+              "share": 0.3063
+            },
+            {
+              "value": "In progress",
+              "count": 845,
+              "share": 0.1168
+            },
+            {
+              "value": "Open",
+              "count": 685,
+              "share": 0.0947
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "support_tickets",
+          "column": "resolution_hours",
+          "dtype": "float64",
+          "non_null": 7235,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 1077,
+          "min": 1.0,
+          "max": 232.4,
+          "mean": 36.102087,
+          "median": 30.4,
+          "std": 25.655634,
+          "top_values": [],
+          "example": "11.1"
+        },
+        {
+          "table": "support_tickets",
+          "column": "satisfaction",
+          "dtype": "Int64",
+          "non_null": 6367,
+          "nulls": 868,
+          "null_rate": 0.11997,
+          "unique": 5,
+          "min": 1.0,
+          "max": 5.0,
+          "mean": 3.579237,
+          "median": 4.0,
+          "std": 1.166504,
+          "top_values": [
+            {
+              "value": "4",
+              "count": 2285,
+              "share": 0.3158
+            },
+            {
+              "value": "5",
+              "count": 1494,
+              "share": 0.2065
+            },
+            {
+              "value": "3",
+              "count": 1480,
+              "share": 0.2046
+            },
+            {
+              "value": "2",
+              "count": 631,
+              "share": 0.0872
+            },
+            {
+              "value": "1",
+              "count": 477,
+              "share": 0.0659
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "support_tickets",
+          "column": "comment",
+          "dtype": "string",
+          "non_null": 7235,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 100,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "Library hold is still active although the balance was cleared last week. Asked whether withdrawing from one module would"
+        }
+      ]
+    },
+    "finance": {
+      "table": "finance",
+      "rows": 8439,
+      "columns": 9,
+      "memory_mb": 0.804,
+      "duplicate_rows": 0,
+      "null_cells": 0,
+      "null_rate": 0.0,
+      "column_profiles": [
+        {
+          "table": "finance",
+          "column": "finance_id",
+          "dtype": "string",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 8439,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "FIN-000001"
+        },
+        {
+          "table": "finance",
+          "column": "student_id",
+          "dtype": "string",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 3000,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "NSU-2026-00001"
+        },
+        {
+          "table": "finance",
+          "column": "term_name",
+          "dtype": "string",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "2026-Spring",
+              "count": 2455,
+              "share": 0.2909
+            },
+            {
+              "value": "2025-Fall",
+              "count": 2409,
+              "share": 0.2855
+            },
+            {
+              "value": "2025-Spring",
+              "count": 1876,
+              "share": 0.2223
+            },
+            {
+              "value": "2024-Fall",
+              "count": 1699,
+              "share": 0.2013
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "finance",
+          "column": "tuition_due",
+          "dtype": "float64",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 1,
+          "min": 4200.0,
+          "max": 4200.0,
+          "mean": 4200.0,
+          "median": 4200.0,
+          "std": 0.0,
+          "top_values": [
+            {
+              "value": "4200.0",
+              "count": 8439,
+              "share": 1.0
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "finance",
+          "column": "scholarship_amount",
+          "dtype": "float64",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": 0.0,
+          "max": 2000.0,
+          "mean": 574.297903,
+          "median": 0.0,
+          "std": 757.418985,
+          "top_values": [
+            {
+              "value": "0.0",
+              "count": 5090,
+              "share": 0.6032
+            },
+            {
+              "value": "1200.0",
+              "count": 1675,
+              "share": 0.1985
+            },
+            {
+              "value": "2000.0",
+              "count": 1209,
+              "share": 0.1433
+            },
+            {
+              "value": "900.0",
+              "count": 465,
+              "share": 0.0551
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "finance",
+          "column": "amount_paid",
+          "dtype": "float64",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 1062,
+          "min": 1000.8,
+          "max": 4200.0,
+          "mean": 3513.349007,
+          "median": 4200.0,
+          "std": 811.482459,
+          "top_values": [],
+          "example": "4200.0"
+        },
+        {
+          "table": "finance",
+          "column": "payment_plan",
+          "dtype": "boolean",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "False",
+              "count": 7719,
+              "share": 0.9147
+            },
+            {
+              "value": "True",
+              "count": 720,
+              "share": 0.0853
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "finance",
+          "column": "hold_flag",
+          "dtype": "boolean",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "False",
+              "count": 7741,
+              "share": 0.9173
+            },
+            {
+              "value": "True",
+              "count": 698,
+              "share": 0.0827
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "finance",
+          "column": "days_late_payment",
+          "dtype": "Int64",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 60,
+          "min": 0.0,
+          "max": 59.0,
+          "mean": 3.843346,
+          "median": 0.0,
+          "std": 11.756934,
+          "top_values": [],
+          "example": "0"
+        }
+      ]
+    },
+    "term_outcomes": {
+      "table": "term_outcomes",
+      "rows": 8439,
+      "columns": 10,
+      "memory_mb": 1.13,
+      "duplicate_rows": 0,
+      "null_cells": 0,
+      "null_rate": 0.0,
+      "column_profiles": [
+        {
+          "table": "term_outcomes",
+          "column": "outcome_id",
+          "dtype": "string",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 8439,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "OUT-000001"
+        },
+        {
+          "table": "term_outcomes",
+          "column": "student_id",
+          "dtype": "string",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 3000,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [],
+          "example": "NSU-2024-00003"
+        },
+        {
+          "table": "term_outcomes",
+          "column": "term_name",
+          "dtype": "string",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "2026-Spring",
+              "count": 2455,
+              "share": 0.2909
+            },
+            {
+              "value": "2025-Fall",
+              "count": 2409,
+              "share": 0.2855
+            },
+            {
+              "value": "2025-Spring",
+              "count": 1876,
+              "share": 0.2223
+            },
+            {
+              "value": "2024-Fall",
+              "count": 1699,
+              "share": 0.2013
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "term_outcomes",
+          "column": "term_gpa",
+          "dtype": "float64",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 366,
+          "min": 0.02,
+          "max": 4.0,
+          "mean": 2.806743,
+          "median": 2.86,
+          "std": 0.759581,
+          "top_values": [],
+          "example": "2.63"
+        },
+        {
+          "table": "term_outcomes",
+          "column": "credits_earned",
+          "dtype": "Int64",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 8,
+          "min": 0.0,
+          "max": 80.0,
+          "mean": 56.697476,
+          "median": 60.0,
+          "std": 23.802418,
+          "top_values": [
+            {
+              "value": "60",
+              "count": 3574,
+              "share": 0.4235
+            },
+            {
+              "value": "80",
+              "count": 2665,
+              "share": 0.3158
+            },
+            {
+              "value": "0",
+              "count": 787,
+              "share": 0.0933
+            },
+            {
+              "value": "45",
+              "count": 541,
+              "share": 0.0641
+            },
+            {
+              "value": "40",
+              "count": 432,
+              "share": 0.0512
+            },
+            {
+              "value": "20",
+              "count": 323,
+              "share": 0.0383
+            },
+            {
+              "value": "30",
+              "count": 66,
+              "share": 0.0078
+            },
+            {
+              "value": "15",
+              "count": 51,
+              "share": 0.006
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "term_outcomes",
+          "column": "courses_enrolled",
+          "dtype": "Int64",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": 3.0,
+          "max": 4.0,
+          "mean": 3.497334,
+          "median": 3.0,
+          "std": 0.499993,
+          "top_values": [
+            {
+              "value": "3",
+              "count": 4242,
+              "share": 0.5027
+            },
+            {
+              "value": "4",
+              "count": 4197,
+              "share": 0.4973
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "term_outcomes",
+          "column": "courses_withdrawn",
+          "dtype": "Int64",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": 0.0,
+          "max": 3.0,
+          "mean": 0.071098,
+          "median": 0.0,
+          "std": 0.279094,
+          "top_values": [
+            {
+              "value": "0",
+              "count": 7885,
+              "share": 0.9344
+            },
+            {
+              "value": "1",
+              "count": 512,
+              "share": 0.0607
+            },
+            {
+              "value": "2",
+              "count": 38,
+              "share": 0.0045
+            },
+            {
+              "value": "3",
+              "count": 4,
+              "share": 0.0005
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "term_outcomes",
+          "column": "at_risk",
+          "dtype": "Int64",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 2,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.177865,
+          "median": 0.0,
+          "std": 0.382399,
+          "top_values": [
+            {
+              "value": "0",
+              "count": 6938,
+              "share": 0.8221
+            },
+            {
+              "value": "1",
+              "count": 1501,
+              "share": 0.1779
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "term_outcomes",
+          "column": "label_reason",
+          "dtype": "str",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "on_track",
+              "count": 6938,
+              "share": 0.8221
+            },
+            {
+              "value": "low_gpa",
+              "count": 947,
+              "share": 0.1122
+            },
+            {
+              "value": "low_gpa_and_withdrawal",
+              "count": 300,
+              "share": 0.0355
+            },
+            {
+              "value": "withdrawal",
+              "count": 254,
+              "share": 0.0301
+            }
+          ],
+          "example": null
+        },
+        {
+          "table": "term_outcomes",
+          "column": "risk_band",
+          "dtype": "str",
+          "non_null": 8439,
+          "nulls": 0,
+          "null_rate": 0.0,
+          "unique": 4,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null,
+          "std": null,
+          "top_values": [
+            {
+              "value": "Healthy",
+              "count": 4442,
+              "share": 0.5264
+            },
+            {
+              "value": "Moderate",
+              "count": 2723,
+              "share": 0.3227
+            },
+            {
+              "value": "High",
+              "count": 681,
+              "share": 0.0807
+            },
+            {
+              "value": "Critical",
+              "count": 593,
+              "share": 0.0703
+            }
+          ],
+          "example": null
+        }
+      ]
+    }
+  },
+  "totals": {
+    "tables": 11,
+    "rows": 417205,
+    "columns": 115,
+    "memory_mb": 47.299
+  },
+  "target_balance": [
+    {
+      "term": "2024-Fall",
+      "students": 1699,
+      "at_risk": 266,
+      "rate": 0.1566,
+      "mean_gpa": 2.798
+    },
+    {
+      "term": "2025-Spring",
+      "students": 1876,
+      "at_risk": 357,
+      "rate": 0.1903,
+      "mean_gpa": 2.794
+    },
+    {
+      "term": "2025-Fall",
+      "students": 2409,
+      "at_risk": 424,
+      "rate": 0.176,
+      "mean_gpa": 2.816
+    },
+    {
+      "term": "2026-Spring",
+      "students": 2455,
+      "at_risk": 454,
+      "rate": 0.1849,
+      "mean_gpa": 2.813
+    },
+    {
+      "term": "All terms",
+      "students": 8439,
+      "at_risk": 1501,
+      "rate": 0.1779,
+      "mean_gpa": 2.807
+    }
+  ],
+  "label_reasons": [
+    {
+      "reason": "on_track",
+      "count": 6938,
+      "share": 0.8221
+    },
+    {
+      "reason": "low_gpa",
+      "count": 947,
+      "share": 0.1122
+    },
+    {
+      "reason": "low_gpa_and_withdrawal",
+      "count": 300,
+      "share": 0.0355
+    },
+    {
+      "reason": "withdrawal",
+      "count": 254,
+      "share": 0.0301
+    }
+  ],
+  "cohort_risk": {
+    "gender": [
+      {
+        "gender": "Male",
+        "students": 3841,
+        "at_risk": 691.0,
+        "rate": 0.1799
+      },
+      {
+        "gender": "Female",
+        "students": 4258,
+        "at_risk": 760.0,
+        "rate": 0.1785
+      },
+      {
+        "gender": "Non-binary",
+        "students": 228,
+        "at_risk": 34.0,
+        "rate": 0.1491
+      },
+      {
+        "gender": "Prefer not to say",
+        "students": 112,
+        "at_risk": 16.0,
+        "rate": 0.1429
+      }
+    ],
+    "entry_mode": [
+      {
+        "entry_mode": "Transfer",
+        "students": 788,
+        "at_risk": 221.0,
+        "rate": 0.2805
+      },
+      {
+        "entry_mode": "International",
+        "students": 1730,
+        "at_risk": 441.0,
+        "rate": 0.2549
+      },
+      {
+        "entry_mode": "Mature",
+        "students": 305,
+        "at_risk": 75.0,
+        "rate": 0.2459
+      },
+      {
+        "entry_mode": "Direct",
+        "students": 5616,
+        "at_risk": 764.0,
+        "rate": 0.136
+      }
+    ],
+    "scholarship": [
+      {
+        "scholarship": "None",
+        "students": 5090,
+        "at_risk": 1067.0,
+        "rate": 0.2096
+      },
+      {
+        "scholarship": "Need-based",
+        "students": 1209,
+        "at_risk": 193.0,
+        "rate": 0.1596
+      },
+      {
+        "scholarship": "Sports",
+        "students": 465,
+        "at_risk": 67.0,
+        "rate": 0.1441
+      },
+      {
+        "scholarship": "Merit",
+        "students": 1675,
+        "at_risk": 174.0,
+        "rate": 0.1039
+      }
+    ],
+    "accommodation": [
+      {
+        "accommodation": "Commuting",
+        "students": 2040,
+        "at_risk": 440.0,
+        "rate": 0.2157
+      },
+      {
+        "accommodation": "On-campus",
+        "students": 3601,
+        "at_risk": 622.0,
+        "rate": 0.1727
+      },
+      {
+        "accommodation": "Off-campus",
+        "students": 2798,
+        "at_risk": 439.0,
+        "rate": 0.1569
+      }
+    ],
+    "is_international": [
+      {
+        "is_international": true,
+        "students": 1767,
+        "at_risk": 447.0,
+        "rate": 0.253
+      },
+      {
+        "is_international": false,
+        "students": 6672,
+        "at_risk": 1054.0,
+        "rate": 0.158
+      }
+    ],
+    "program": [
+      {
+        "program_name": "BA Communication & Media",
+        "students": 376,
+        "at_risk": 75.0,
+        "rate": 0.1995
+      },
+      {
+        "program_name": "BSc Computer Science",
+        "students": 1299,
+        "at_risk": 257.0,
+        "rate": 0.1978
+      },
+      {
+        "program_name": "BSc Psychology",
+        "students": 1034,
+        "at_risk": 196.0,
+        "rate": 0.1896
+      },
+      {
+        "program_name": "BSc Public Health",
+        "students": 538,
+        "at_risk": 97.0,
+        "rate": 0.1803
+      },
+      {
+        "program_name": "BSc Software Engineering",
+        "students": 832,
+        "at_risk": 147.0,
+        "rate": 0.1767
+      },
+      {
+        "program_name": "BSc Data Science & Analytics",
+        "students": 1184,
+        "at_risk": 209.0,
+        "rate": 0.1765
+      },
+      {
+        "program_name": "BA Education Studies",
+        "students": 540,
+        "at_risk": 94.0,
+        "rate": 0.1741
+      },
+      {
+        "program_name": "BSc Nursing",
+        "students": 676,
+        "at_risk": 116.0,
+        "rate": 0.1716
+      },
+      {
+        "program_name": "BSc Accounting & Finance",
+        "students": 763,
+        "at_risk": 125.0,
+        "rate": 0.1638
+      },
+      {
+        "program_name": "BSc Business Administration",
+        "students": 1178,
+        "at_risk": 182.0,
+        "rate": 0.1545
+      }
+    ]
+  },
+  "correlation": {
+    "table": "term_outcomes x attendance x lms",
+    "matrix": {
+      "term_gpa": {
+        "term_gpa": 1.0,
+        "attendance_rate": 0.9093,
+        "active_days": 0.9389
+      },
+      "attendance_rate": {
+        "term_gpa": 0.9093,
+        "attendance_rate": 1.0,
+        "active_days": 0.8661
+      },
+      "active_days": {
+        "term_gpa": 0.9389,
+        "attendance_rate": 0.8661,
+        "active_days": 1.0
+      }
+    },
+    "top_pairs": [
+      {
+        "left": "term_gpa",
+        "right": "active_days",
+        "correlation": 0.9389
+      },
+      {
+        "left": "term_gpa",
+        "right": "attendance_rate",
+        "correlation": 0.9093
+      },
+      {
+        "left": "attendance_rate",
+        "right": "active_days",
+        "correlation": 0.8661
+      }
+    ]
+  },
+  "missingness": [
+    {
+      "table": "support_tickets",
+      "column": "satisfaction",
+      "nulls": 868,
+      "null_rate": 0.11997
+    },
+    {
+      "table": "students",
+      "column": "phone",
+      "nulls": 195,
+      "null_rate": 0.065
+    },
+    {
+      "table": "students",
+      "column": "email",
+      "nulls": 159,
+      "null_rate": 0.053
+    },
+    {
+      "table": "assessments",
+      "column": "score",
+      "nulls": 2340,
+      "null_rate": 0.01999
+    },
+    {
+      "table": "students",
+      "column": "birth_date",
+      "nulls": 12,
+      "null_rate": 0.004
+    },
+    {
+      "table": "students",
+      "column": "program_id",
+      "nulls": 6,
+      "null_rate": 0.002
+    },
+    {
+      "table": "enrolments",
+      "column": "enrolled_at",
+      "nulls": 6,
+      "null_rate": 0.0002
+    }
+  ],
+  "numeric_summary": [
+    {
+      "table": "programs",
+      "column": "duration_years",
+      "count": 10,
+      "missing": 0,
+      "mean": 3.0,
+      "std": 0.0,
+      "min": 3.0,
+      "p25": 3.0,
+      "median": 3.0,
+      "p75": 3.0,
+      "max": 3.0,
+      "skew": NaN
+    },
+    {
+      "table": "programs",
+      "column": "core_course_count",
+      "count": 10,
+      "missing": 0,
+      "mean": 7.6,
+      "std": 0.4899,
+      "min": 7.0,
+      "p25": 7.0,
+      "median": 8.0,
+      "p75": 8.0,
+      "max": 8.0,
+      "skew": -0.4841
+    },
+    {
+      "table": "programs",
+      "column": "entry_difficulty",
+      "count": 10,
+      "missing": 0,
+      "mean": 0.483,
+      "std": 0.098,
+      "min": 0.34,
+      "p25": 0.405,
+      "median": 0.48,
+      "p75": 0.5725,
+      "max": 0.62,
+      "skew": -0.0314
+    },
+    {
+      "table": "courses",
+      "column": "course_code",
+      "count": 120,
+      "missing": 0,
+      "mean": 570006.5,
+      "std": 287344.2535,
+      "min": 110001.0,
+      "p25": 320006.75,
+      "median": 570006.5,
+      "p75": 820006.25,
+      "max": 1030012.0,
+      "skew": -0.0
+    },
+    {
+      "table": "courses",
+      "column": "credits",
+      "count": 120,
+      "missing": 0,
+      "mean": 18.3333,
+      "std": 2.357,
+      "min": 15.0,
+      "p25": 15.0,
+      "median": 20.0,
+      "p75": 20.0,
+      "max": 20.0,
+      "skew": -0.7161
+    },
+    {
+      "table": "courses",
+      "column": "level",
+      "count": 120,
+      "missing": 0,
+      "mean": 200.0,
+      "std": 81.6497,
+      "min": 100.0,
+      "p25": 100.0,
+      "median": 200.0,
+      "p75": 300.0,
+      "max": 300.0,
+      "skew": 0.0
+    },
+    {
+      "table": "courses",
+      "column": "typical_class_size",
+      "count": 120,
+      "missing": 0,
+      "mean": 50.5833,
+      "std": 14.0087,
+      "min": 29.0,
+      "p25": 40.5,
+      "median": 49.5,
+      "p75": 58.5,
+      "max": 77.0,
+      "skew": 0.3094
+    },
+    {
+      "table": "students",
+      "column": "phone",
+      "count": 2805,
+      "missing": 195,
+      "mean": 410404079344.8107,
+      "std": 117275530253.9405,
+      "min": 44.0,
+      "p25": 447253000480.0,
+      "median": 447509204367.0,
+      "p75": 447749093946.0,
+      "max": 447998357345.0,
+      "skew": -2.8463
+    },
+    {
+      "table": "students",
+      "column": "prior_gpa",
+      "count": 3000,
+      "missing": 0,
+      "mean": 2.9782,
+      "std": 0.4392,
+      "min": 0.0,
+      "p25": 2.7,
+      "median": 2.98,
+      "p75": 3.26,
+      "max": 4.0,
+      "skew": -0.4431
+    },
+    {
+      "table": "students",
+      "column": "age_at_entry",
+      "count": 3000,
+      "missing": 0,
+      "mean": 19.4997,
+      "std": 3.3829,
+      "min": 18.0,
+      "p25": 18.0,
+      "median": 19.0,
+      "p75": 20.0,
+      "max": 45.0,
+      "skew": 5.1597
+    },
+    {
+      "table": "enrolments",
+      "column": "credits",
+      "count": 29500,
+      "missing": 0,
+      "mean": 19.2629,
+      "std": 1.7726,
+      "min": 15.0,
+      "p25": 20.0,
+      "median": 20.0,
+      "p75": 20.0,
+      "max": 20.0,
+      "skew": -1.9891
+    },
+    {
+      "table": "assessments",
+      "column": "week",
+      "count": 117068,
+      "missing": 0,
+      "mean": 7.2161,
+      "std": 4.1339,
+      "min": 3.0,
+      "p25": 3.0,
+      "median": 5.0,
+      "p75": 7.0,
+      "max": 14.0,
+      "skew": 0.7848
+    },
+    {
+      "table": "assessments",
+      "column": "weight",
+      "count": 117068,
+      "missing": 0,
+      "mean": 0.2495,
+      "std": 0.0706,
+      "min": 0.15,
+      "p25": 0.15,
+      "median": 0.25,
+      "p75": 0.25,
+      "max": 0.35,
+      "skew": 0.0072
+    },
+    {
+      "table": "assessments",
+      "column": "score",
+      "count": 114728,
+      "missing": 2340,
+      "mean": 56.1848,
+      "std": 30.4767,
+      "min": 0.0,
+      "p25": 20.0,
+      "median": 61.4,
+      "p75": 81.5,
+      "max": 100.0,
+      "skew": -0.209
+    },
+    {
+      "table": "assessments",
+      "column": "max_score",
+      "count": 117068,
+      "missing": 0,
+      "mean": 79.8408,
+      "std": 34.7325,
+      "min": 20.0,
+      "p25": 20.0,
+      "median": 100.0,
+      "p75": 100.0,
+      "max": 100.0,
+      "skew": -1.1425
+    },
+    {
+      "table": "assessments",
+      "column": "days_late",
+      "count": 117068,
+      "missing": 0,
+      "mean": 0.35,
+      "std": 0.8325,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 3.0,
+      "skew": 2.2963
+    },
+    {
+      "table": "attendance",
+      "column": "week",
+      "count": 118146,
+      "missing": 0,
+      "mean": 7.5,
+      "std": 4.0311,
+      "min": 1.0,
+      "p25": 4.0,
+      "median": 7.5,
+      "p75": 11.0,
+      "max": 14.0,
+      "skew": 0.0
+    },
+    {
+      "table": "attendance",
+      "column": "sessions_scheduled",
+      "count": 118146,
+      "missing": 0,
+      "mean": 3.9974,
+      "std": 0.814,
+      "min": 3.0,
+      "p25": 3.0,
+      "median": 4.0,
+      "p75": 5.0,
+      "max": 5.0,
+      "skew": 0.0048
+    },
+    {
+      "table": "attendance",
+      "column": "sessions_attended",
+      "count": 118146,
+      "missing": 0,
+      "mean": 3.219,
+      "std": 1.2684,
+      "min": 0.0,
+      "p25": 3.0,
+      "median": 3.0,
+      "p75": 4.0,
+      "max": 5.0,
+      "skew": -0.5355
+    },
+    {
+      "table": "attendance",
+      "column": "attendance_rate",
+      "count": 118146,
+      "missing": 0,
+      "mean": 0.8051,
+      "std": 0.2706,
+      "min": 0.0,
+      "p25": 0.667,
+      "median": 1.0,
+      "p75": 1.0,
+      "max": 1.0,
+      "skew": -1.3749
+    },
+    {
+      "table": "lms_events",
+      "column": "week",
+      "count": 118134,
+      "missing": 0,
+      "mean": 7.5,
+      "std": 4.0312,
+      "min": 1.0,
+      "p25": 4.0,
+      "median": 7.5,
+      "p75": 11.0,
+      "max": 14.0,
+      "skew": -0.0
+    },
+    {
+      "table": "lms_events",
+      "column": "active_days",
+      "count": 118134,
+      "missing": 0,
+      "mean": 4.6943,
+      "std": 1.6428,
+      "min": 0.0,
+      "p25": 4.0,
+      "median": 5.0,
+      "p75": 6.0,
+      "max": 7.0,
+      "skew": -0.4361
+    },
+    {
+      "table": "lms_events",
+      "column": "video_minutes",
+      "count": 118134,
+      "missing": 0,
+      "mean": 70.6681,
+      "std": 38.8218,
+      "min": 0.0,
+      "p25": 42.9,
+      "median": 70.2,
+      "p75": 97.2,
+      "max": 281.7,
+      "skew": 0.182
+    },
+    {
+      "table": "lms_events",
+      "column": "forum_posts",
+      "count": 118134,
+      "missing": 0,
+      "mean": 1.1795,
+      "std": 1.4063,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 1.0,
+      "p75": 2.0,
+      "max": 11.0,
+      "skew": 1.4271
+    },
+    {
+      "table": "lms_events",
+      "column": "resource_views",
+      "count": 118134,
+      "missing": 0,
+      "mean": 7.7059,
+      "std": 5.358,
+      "min": 0.0,
+      "p25": 4.0,
+      "median": 7.0,
+      "p75": 11.0,
+      "max": 38.0,
+      "skew": 0.6201
+    },
+    {
+      "table": "lms_events",
+      "column": "submissions_on_time",
+      "count": 118134,
+      "missing": 0,
+      "mean": 1.6017,
+      "std": 0.6207,
+      "min": 0.0,
+      "p25": 1.0,
+      "median": 2.0,
+      "p75": 2.0,
+      "max": 2.0,
+      "skew": -1.3029
+    },
+    {
+      "table": "lms_events",
+      "column": "submissions_late",
+      "count": 118134,
+      "missing": 0,
+      "mean": 0.1573,
+      "std": 0.364,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 1.0,
+      "skew": 1.883
+    },
+    {
+      "table": "advising_sessions",
+      "column": "duration_min",
+      "count": 7114,
+      "missing": 0,
+      "mean": 28.0103,
+      "std": 10.3428,
+      "min": 15.0,
+      "p25": 20.0,
+      "median": 30.0,
+      "p75": 30.0,
+      "max": 45.0,
+      "skew": 0.4028
+    },
+    {
+      "table": "support_tickets",
+      "column": "resolution_hours",
+      "count": 7235,
+      "missing": 0,
+      "mean": 36.1021,
+      "std": 25.6556,
+      "min": 1.0,
+      "p25": 17.3,
+      "median": 30.4,
+      "p75": 48.3,
+      "max": 232.4,
+      "skew": 1.4957
+    },
+    {
+      "table": "support_tickets",
+      "column": "satisfaction",
+      "count": 6367,
+      "missing": 868,
+      "mean": 3.5792,
+      "std": 1.1665,
+      "min": 1.0,
+      "p25": 3.0,
+      "median": 4.0,
+      "p75": 4.0,
+      "max": 5.0,
+      "skew": -0.6436
+    },
+    {
+      "table": "finance",
+      "column": "tuition_due",
+      "count": 8439,
+      "missing": 0,
+      "mean": 4200.0,
+      "std": 0.0,
+      "min": 4200.0,
+      "p25": 4200.0,
+      "median": 4200.0,
+      "p75": 4200.0,
+      "max": 4200.0,
+      "skew": NaN
+    },
+    {
+      "table": "finance",
+      "column": "scholarship_amount",
+      "count": 8439,
+      "missing": 0,
+      "mean": 574.2979,
+      "std": 757.419,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 1200.0,
+      "max": 2000.0,
+      "skew": 0.809
+    },
+    {
+      "table": "finance",
+      "column": "amount_paid",
+      "count": 8439,
+      "missing": 0,
+      "mean": 3513.349,
+      "std": 811.4825,
+      "min": 1000.8,
+      "p25": 3000.0,
+      "median": 4200.0,
+      "p75": 4200.0,
+      "max": 4200.0,
+      "skew": -0.6922
+    },
+    {
+      "table": "finance",
+      "column": "days_late_payment",
+      "count": 8439,
+      "missing": 0,
+      "mean": 3.8433,
+      "std": 11.7569,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 59.0,
+      "skew": 3.193
+    },
+    {
+      "table": "term_outcomes",
+      "column": "term_gpa",
+      "count": 8439,
+      "missing": 0,
+      "mean": 2.8067,
+      "std": 0.7596,
+      "min": 0.02,
+      "p25": 2.31,
+      "median": 2.86,
+      "p75": 3.4,
+      "max": 4.0,
+      "skew": -0.4978
+    },
+    {
+      "table": "term_outcomes",
+      "column": "credits_earned",
+      "count": 8439,
+      "missing": 0,
+      "mean": 56.6975,
+      "std": 23.8024,
+      "min": 0.0,
+      "p25": 45.0,
+      "median": 60.0,
+      "p75": 80.0,
+      "max": 80.0,
+      "skew": -1.1722
+    },
+    {
+      "table": "term_outcomes",
+      "column": "courses_enrolled",
+      "count": 8439,
+      "missing": 0,
+      "mean": 3.4973,
+      "std": 0.5,
+      "min": 3.0,
+      "p25": 3.0,
+      "median": 3.0,
+      "p75": 4.0,
+      "max": 4.0,
+      "skew": 0.0107
+    },
+    {
+      "table": "term_outcomes",
+      "column": "courses_withdrawn",
+      "count": 8439,
+      "missing": 0,
+      "mean": 0.0711,
+      "std": 0.2791,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 3.0,
+      "skew": 4.2565
+    },
+    {
+      "table": "term_outcomes",
+      "column": "at_risk",
+      "count": 8439,
+      "missing": 0,
+      "mean": 0.1779,
+      "std": 0.3824,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 1.0,
+      "skew": 1.6851
+    }
+  ],
+  "figures": {
+    "target_by_term": "artifacts\\figures\\target_by_term.png",
+    "label_reasons": "artifacts\\figures\\label_reasons.png",
+    "gpa_distribution": "artifacts\\figures\\gpa_distribution.png",
+    "attendance_vs_risk": "artifacts\\figures\\attendance_vs_risk.png",
+    "weekly_trend": "artifacts\\figures\\weekly_trend.png",
+    "lms_vs_risk": "artifacts\\figures\\lms_vs_risk.png",
+    "assessment_vs_risk": "artifacts\\figures\\assessment_vs_risk.png",
+    "finance_vs_risk": "artifacts\\figures\\finance_vs_risk.png",
+    "advising_vs_risk": "artifacts\\figures\\advising_vs_risk.png",
+    "engagement_scatter": "artifacts\\figures\\engagement_scatter.png",
+    "missingness": "artifacts\\figures\\missingness.png",
+    "program_risk": "artifacts\\figures\\program_risk.png",
+    "correlation": "artifacts\\figures\\correlation.png"
+  }
+}

@@ -383,13 +383,18 @@ def _build_assessments(enrolments: pd.DataFrame, rng: np.random.Generator) -> pd
         mean_score = float(enrol_mean[position])
         is_withdrawn = bool(withdrawn[position])
         late_probability = 0.18 + 0.05 * max(0.0, float(liability[position]))
+        # Finals carry an independent shock: exam conditions, illness and
+        # personal circumstances mean early coursework is informative but not
+        # deterministic. This keeps the learning problem realistic.
+        final_shock = float(rng.normal(0, 8.0))
         for atype, week, weight, max_score, offset in ASSESSMENT_SCHEDULE:
             # A withdrawn student stops submitting around the midterm window.
             if is_withdrawn and atype == "Final":
                 continue
             if is_withdrawn and atype == "Midterm" and rng.random() < 0.55:
                 continue
-            pct = _clip(float(rng.normal(mean_score + offset, 7.0)), 0.0, 100.0)
+            type_offset = offset + (final_shock if atype == "Final" else 0.0)
+            pct = _clip(float(rng.normal(mean_score + type_offset, 9.0)), 0.0, 100.0)
             score = round(pct / 100.0 * max_score, 1)
             due = pd.Timestamp(term_start[position]) + pd.Timedelta(days=week * 7 - 3)
             late = int(rng.integers(0, 4)) if rng.random() < late_probability else 0

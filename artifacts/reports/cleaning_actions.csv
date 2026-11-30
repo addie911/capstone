@@ -1,0 +1,37 @@
+table,action,column,rows_affected,policy,note
+advising_sessions,normalize_text,notes,289,"strip markup and emoji, placeholder for empty",advisor notes pasted from the web editor
+advising_sessions,deduplicate,session_id,36,keep first occurrence,double-booked session
+assessments,deduplicate,assessment_id,468,keep the row with a mark,assessment feed replay
+assessments,quarantine_row,enrolment_id,56,row removed to quarantine,parent enrolment quarantined
+assessments,constraint,score,38,cap at max_score,bonus marks keyed above the maximum
+assessments,constraint,days_late,25,negative lateness to zero,
+attendance,derive,attendance_rate,118146,recompute attended / scheduled,single source of truth
+attendance,deduplicate,attendance_id,591,keep first occurrence,export replay
+attendance,constraint,sessions_attended,470,cap at scheduled sessions,register over-count
+attendance,constraint,sessions_attended,21,coerce and clip to business range,
+enrolments,map_vocabulary,status,590,canonical enrolment status,0 unmapped values
+enrolments,map_vocabulary,term_name,443,canonical term labels,SIS vs analytics feed formats reconciled
+enrolments,deduplicate,enrolment_id,236,keep first occurrence,enrolment feed replay
+enrolments,quarantine_row,student_id,14,row removed to quarantine,student no longer exists in the SIS
+enrolments,constraint,enrolled_at,6,future registration dates to null,
+finance,constraint,amount_paid,169,cap at tuition net of scholarships,payment posted to the wrong term
+finance,constraint,days_late_payment,10,negative lateness to zero,
+lms_events,deduplicate,event_id,1181,keep first occurrence,export replay
+lms_events,constraint,active_days,20,coerce and clip to business range,
+lms_events,constraint,video_minutes,15,coerce and clip to business range,
+lms_events,quarantine_row,student_id,12,row removed to quarantine,LMS/SIS account deleted
+students,normalize_format,phone,2860,canonical E.164 (+44...),three source formats collapsed
+students,normalize_text,city,414,"trim, collapse whitespace, title case",3060 non-null values processed
+students,impute_flag,phone,200,null + phone_missing flag,optional field
+students,impute_flag,email,164,null + email_missing flag,missing contact details
+students,normalize_text,first_name,124,"trim, collapse whitespace, title case",3060 non-null values processed
+students,normalize_text,last_name,124,"trim, collapse whitespace, title case",3060 non-null values processed
+students,quarantine_value,email,87,"null out invalid address, keep the student row",invalid addresses cannot be repaired
+students,map_vocabulary,gender,72,canonical gender vocabulary,unmapped values fall back to 'Prefer not to say'
+students,constraint,record_updated_at,71,cap future timestamps at the snapshot date,locale format drift produced future dates
+students,deduplicate,student_id,60,keep most complete then most recent,SIS sync re-inserted rows
+students,constraint,birth_date,12,future dates to null,date-of-birth keying errors
+students,constraint,prior_gpa,8,clip to the 0.0-4.0 scale,legacy scale migration
+students,quarantine_value,program_id,6,null out retired programme code and flag it,programme not in the catalogue
+support_tickets,deduplicate,ticket_id,72,keep first occurrence,helpdesk retry
+support_tickets,constraint,satisfaction,65,clip to the 1-5 scale,legacy 0-6 survey values

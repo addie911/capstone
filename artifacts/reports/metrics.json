@@ -1,0 +1,444 @@
+{
+  "test_term": "2026-Spring",
+  "rows": 2455,
+  "positives": 454,
+  "base_rate": 0.1849,
+  "threshold": 0.25,
+  "probability": {
+    "roc_auc": 0.9689,
+    "pr_auc": 0.9345,
+    "brier": 0.0382,
+    "log_loss": 0.1475,
+    "ks": 0.8443,
+    "gini": 0.9378,
+    "base_rate": 0.1849,
+    "n": 2455,
+    "positives": 454
+  },
+  "at_threshold": {
+    "threshold": 0.25,
+    "tn": 1905,
+    "fp": 96,
+    "fn": 52,
+    "tp": 402,
+    "precision": 0.8072,
+    "recall": 0.8855,
+    "specificity": 0.952,
+    "f1": 0.8445,
+    "f2": 0.8686,
+    "accuracy": 0.9397,
+    "alert_rate": 0.2029,
+    "lift": 4.3651
+  },
+  "at_capacity": {
+    "capacity": 300,
+    "cutoff_probability": 0.8905,
+    "tp": 296,
+    "fp": 4,
+    "fn": 158,
+    "tn": 1997,
+    "precision_at_capacity": 0.9867,
+    "recall_at_capacity": 0.652,
+    "alert_rate": 0.1222,
+    "lift_at_capacity": 5.3354
+  },
+  "value_at_capacity": {
+    "flagged": 300,
+    "true_positives": 296,
+    "false_positives": 4,
+    "intervention_cost": 75000.0,
+    "retained_tuition": 372960.0,
+    "net_value": 297960.0,
+    "roi": 3.9728,
+    "assumed_uplift": 0.3,
+    "assumption": "30% of correctly flagged students retained"
+  },
+  "slices": [
+    {
+      "slice": "faculty=Computing & Engineering",
+      "dimension": "faculty",
+      "value": "Computing & Engineering",
+      "n": 953,
+      "positives": 181,
+      "base_rate": 0.1899,
+      "precision": 0.8163,
+      "recall": 0.884,
+      "f1": 0.8488,
+      "flag_rate": 0.2057,
+      "mean_risk": 0.189
+    },
+    {
+      "slice": "faculty=Health & Social Sciences",
+      "dimension": "faculty",
+      "value": "Health & Social Sciences",
+      "n": 645,
+      "positives": 132,
+      "base_rate": 0.2047,
+      "precision": 0.8143,
+      "recall": 0.8636,
+      "f1": 0.8382,
+      "flag_rate": 0.2171,
+      "mean_risk": 0.2016
+    },
+    {
+      "slice": "faculty=Business & Economics",
+      "dimension": "faculty",
+      "value": "Business & Economics",
+      "n": 580,
+      "positives": 98,
+      "base_rate": 0.169,
+      "precision": 0.8073,
+      "recall": 0.898,
+      "f1": 0.8502,
+      "flag_rate": 0.1879,
+      "mean_risk": 0.1749
+    },
+    {
+      "slice": "faculty=Education & Humanities",
+      "dimension": "faculty",
+      "value": "Education & Humanities",
+      "n": 272,
+      "positives": 42,
+      "base_rate": 0.1544,
+      "precision": 0.75,
+      "recall": 0.9286,
+      "f1": 0.8298,
+      "flag_rate": 0.1912,
+      "mean_risk": 0.1762
+    },
+    {
+      "slice": "first_generation=0.0",
+      "dimension": "first_generation",
+      "value": "0.0",
+      "n": 1670,
+      "positives": 194,
+      "base_rate": 0.1162,
+      "precision": 0.7407,
+      "recall": 0.8247,
+      "f1": 0.7805,
+      "flag_rate": 0.1293,
+      "mean_risk": 0.1225
+    },
+    {
+      "slice": "first_generation=1.0",
+      "dimension": "first_generation",
+      "value": "1.0",
+      "n": 785,
+      "positives": 260,
+      "base_rate": 0.3312,
+      "precision": 0.8582,
+      "recall": 0.9308,
+      "f1": 0.893,
+      "flag_rate": 0.3592,
+      "mean_risk": 0.3256
+    },
+    {
+      "slice": "is_international=0.0",
+      "dimension": "is_international",
+      "value": "0.0",
+      "n": 1946,
+      "positives": 317,
+      "base_rate": 0.1629,
+      "precision": 0.8017,
+      "recall": 0.8675,
+      "f1": 0.8333,
+      "flag_rate": 0.1763,
+      "mean_risk": 0.165
+    },
+    {
+      "slice": "is_international=1.0",
+      "dimension": "is_international",
+      "value": "1.0",
+      "n": 509,
+      "positives": 137,
+      "base_rate": 0.2692,
+      "precision": 0.8194,
+      "recall": 0.927,
+      "f1": 0.8699,
+      "flag_rate": 0.3045,
+      "mean_risk": 0.2731
+    }
+  ],
+  "fairness_gaps": {
+    "faculty": {
+      "recall_gap": 0.065,
+      "precision_gap": 0.0663,
+      "flag_rate_gap": 0.0292,
+      "worst_recall_slice": "faculty=Health & Social Sciences"
+    },
+    "first_generation": {
+      "recall_gap": 0.1061,
+      "precision_gap": 0.1175,
+      "flag_rate_gap": 0.2299,
+      "worst_recall_slice": "first_generation=0.0"
+    },
+    "is_international": {
+      "recall_gap": 0.0595,
+      "precision_gap": 0.0177,
+      "flag_rate_gap": 0.1282,
+      "worst_recall_slice": "is_international=0.0"
+    }
+  },
+  "deciles": [
+    {
+      "decile": 1,
+      "n": 246,
+      "positives": 246,
+      "mean_score": 0.9303778658536584,
+      "precision": 1.0,
+      "recall": 0.5419,
+      "cumulative_recall": 0.5419,
+      "lift": 5.4075
+    },
+    {
+      "decile": 2,
+      "n": 245,
+      "positives": 156,
+      "mean_score": 0.7291817387755103,
+      "precision": 0.6367,
+      "recall": 0.3436,
+      "cumulative_recall": 0.8855,
+      "lift": 3.4429
+    },
+    {
+      "decile": 3,
+      "n": 246,
+      "positives": 23,
+      "mean_score": 0.09797840650406504,
+      "precision": 0.0935,
+      "recall": 0.0507,
+      "cumulative_recall": 0.9362,
+      "lift": 0.5056
+    },
+    {
+      "decile": 4,
+      "n": 245,
+      "positives": 12,
+      "mean_score": 0.03164259591836735,
+      "precision": 0.049,
+      "recall": 0.0264,
+      "cumulative_recall": 0.9626,
+      "lift": 0.265
+    },
+    {
+      "decile": 5,
+      "n": 246,
+      "positives": 8,
+      "mean_score": 0.020159329268292683,
+      "precision": 0.0325,
+      "recall": 0.0176,
+      "cumulative_recall": 0.9802,
+      "lift": 0.1757
+    },
+    {
+      "decile": 6,
+      "n": 245,
+      "positives": 3,
+      "mean_score": 0.015332591836734695,
+      "precision": 0.0122,
+      "recall": 0.0066,
+      "cumulative_recall": 0.9868,
+      "lift": 0.066
+    },
+    {
+      "decile": 7,
+      "n": 245,
+      "positives": 2,
+      "mean_score": 0.013412918367346939,
+      "precision": 0.0082,
+      "recall": 0.0044,
+      "cumulative_recall": 0.9912,
+      "lift": 0.0443
+    },
+    {
+      "decile": 8,
+      "n": 246,
+      "positives": 1,
+      "mean_score": 0.012482239837398374,
+      "precision": 0.0041,
+      "recall": 0.0022,
+      "cumulative_recall": 0.9934,
+      "lift": 0.0222
+    },
+    {
+      "decile": 9,
+      "n": 245,
+      "positives": 2,
+      "mean_score": 0.011905183673469388,
+      "precision": 0.0082,
+      "recall": 0.0044,
+      "cumulative_recall": 0.9978,
+      "lift": 0.0443
+    },
+    {
+      "decile": 10,
+      "n": 246,
+      "positives": 1,
+      "mean_score": 0.011464499999999999,
+      "precision": 0.0041,
+      "recall": 0.0022,
+      "cumulative_recall": 1.0,
+      "lift": 0.0222
+    }
+  ],
+  "calibration": [
+    {
+      "bin": "(-0.001, 0.1]",
+      "n": 1877,
+      "predicted": 0.020534925412892913,
+      "observed": 0.021310602024507193,
+      "gap": 0.0008
+    },
+    {
+      "bin": "(0.1, 0.2]",
+      "n": 62,
+      "predicted": 0.13388525806451612,
+      "observed": 0.14516129032258066,
+      "gap": 0.0113
+    },
+    {
+      "bin": "(0.2, 0.3]",
+      "n": 31,
+      "predicted": 0.24264267741935483,
+      "observed": 0.12903225806451613,
+      "gap": -0.1136
+    },
+    {
+      "bin": "(0.3, 0.4]",
+      "n": 22,
+      "predicted": 0.34602350000000004,
+      "observed": 0.2727272727272727,
+      "gap": -0.0733
+    },
+    {
+      "bin": "(0.4, 0.5]",
+      "n": 15,
+      "predicted": 0.44412386666666664,
+      "observed": 0.2,
+      "gap": -0.2441
+    },
+    {
+      "bin": "(0.5, 0.6]",
+      "n": 15,
+      "predicted": 0.5470196666666667,
+      "observed": 0.3333333333333333,
+      "gap": -0.2137
+    },
+    {
+      "bin": "(0.6, 0.7]",
+      "n": 23,
+      "predicted": 0.6592364782608695,
+      "observed": 0.2608695652173913,
+      "gap": -0.3984
+    },
+    {
+      "bin": "(0.7, 0.8]",
+      "n": 37,
+      "predicted": 0.7567075945945946,
+      "observed": 0.6486486486486487,
+      "gap": -0.1081
+    },
+    {
+      "bin": "(0.8, 0.9]",
+      "n": 87,
+      "predicted": 0.8619338045977012,
+      "observed": 0.8275862068965517,
+      "gap": -0.0343
+    },
+    {
+      "bin": "(0.9, 1.0]",
+      "n": 286,
+      "predicted": 0.9272437867132868,
+      "observed": 0.9965034965034965,
+      "gap": 0.0693
+    }
+  ],
+  "validation": {
+    "rows": 2409,
+    "probability": {
+      "roc_auc": 0.9626,
+      "pr_auc": 0.9126,
+      "brier": 0.0431,
+      "log_loss": 0.1625,
+      "ks": 0.8261,
+      "gini": 0.9251,
+      "base_rate": 0.176,
+      "n": 2409,
+      "positives": 424
+    }
+  },
+  "leaderboard": [
+    {
+      "model": "random_forest",
+      "family": "forest",
+      "resampling": "class_weight",
+      "pr_auc": 0.9127,
+      "roc_auc": 0.9634,
+      "brier": 0.051,
+      "log_loss": 0.1833,
+      "fit_seconds": 0.35
+    },
+    {
+      "model": "random_forest_smote",
+      "family": "forest",
+      "resampling": "smote",
+      "pr_auc": 0.907,
+      "roc_auc": 0.9617,
+      "brier": 0.0527,
+      "log_loss": 0.1904,
+      "fit_seconds": 0.43
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "family": "boosting",
+      "resampling": "class_weight",
+      "pr_auc": 0.8993,
+      "roc_auc": 0.9541,
+      "brier": 0.053,
+      "log_loss": 0.1962,
+      "fit_seconds": 0.2
+    },
+    {
+      "model": "logistic_regression",
+      "family": "linear",
+      "resampling": "class_weight",
+      "pr_auc": 0.8838,
+      "roc_auc": 0.9546,
+      "brier": 0.0674,
+      "log_loss": 0.2215,
+      "fit_seconds": 0.08
+    },
+    {
+      "model": "logistic_smote",
+      "family": "linear",
+      "resampling": "smote",
+      "pr_auc": 0.8753,
+      "roc_auc": 0.9514,
+      "brier": 0.0644,
+      "log_loss": 0.2158,
+      "fit_seconds": 0.17
+    }
+  ],
+  "training": {
+    "train_rows": 3575,
+    "validation_rows": 2409,
+    "development_rows": 5984,
+    "test_rows": 2455,
+    "features": 65,
+    "candidates": 5,
+    "algorithm": "random_forest",
+    "calibration": "sigmoid",
+    "threshold_metric": "f2",
+    "census_week": 6
+  },
+  "figures": {
+    "roc_pr": "C:\\Users\\USER\\Documents\\Default Project\\artifacts\\figures\\model_roc_pr.png",
+    "calibration": "C:\\Users\\USER\\Documents\\Default Project\\artifacts\\figures\\model_calibration.png",
+    "confusion": "C:\\Users\\USER\\Documents\\Default Project\\artifacts\\figures\\model_confusion.png",
+    "threshold": "C:\\Users\\USER\\Documents\\Default Project\\artifacts\\figures\\model_threshold.png",
+    "importance": "C:\\Users\\USER\\Documents\\Default Project\\artifacts\\figures\\model_importance.png",
+    "deciles": "C:\\Users\\USER\\Documents\\Default Project\\artifacts\\figures\\model_deciles.png",
+    "risk_distribution": "C:\\Users\\USER\\Documents\\Default Project\\artifacts\\figures\\model_risk_distribution.png",
+    "slices": "C:\\Users\\USER\\Documents\\Default Project\\artifacts\\figures\\model_slices.png"
+  }
+}

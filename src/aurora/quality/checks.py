@@ -143,9 +143,14 @@ def _result(
 # Coercion helpers
 # ---------------------------------------------------------------------------
 def parse_numeric(series: pd.Series) -> pd.Series:
-    """Coerce messy numeric strings (``"78%"``, ``"1,200"``, ``"£20"``) to float."""
-    if pd.api.types.is_numeric_dtype(series):
-        return pd.to_numeric(series, errors="coerce")
+    """Coerce messy numeric strings (``"78%"``, ``"1,200"``, ``"£20"``) to float.
+
+    The result is always a plain ``float64`` series so downstream numpy routines
+    (quantiles, correlations, sklearn) never receive pandas' nullable integer or
+    boolean extension dtypes.
+    """
+    if pd.api.types.is_numeric_dtype(series) and not pd.api.types.is_bool_dtype(series):
+        return pd.to_numeric(series, errors="coerce").astype("float64")
     cleaned = (
         series.astype(str)
         .str.strip()
@@ -156,7 +161,7 @@ def parse_numeric(series: pd.Series) -> pd.Series:
         .str.replace(" credits", "", regex=False)
         .str.replace("credits", "", regex=False)
     )
-    return pd.to_numeric(cleaned, errors="coerce")
+    return pd.to_numeric(cleaned, errors="coerce").astype("float64")
 
 
 def parse_datetime(series: pd.Series) -> pd.Series:

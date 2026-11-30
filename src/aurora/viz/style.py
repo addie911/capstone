@@ -65,7 +65,7 @@ FIG_SIZE_TALL = (7.2, 5.2)
 
 
 def apply_style() -> None:
-    plt.rcParams.update(MAPLOTLIB_RC)
+    plt.rcParams.update(MATPLOTLIB_RC)
 
 
 def plotly_template():

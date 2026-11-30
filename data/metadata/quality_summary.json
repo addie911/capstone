@@ -1,0 +1,5419 @@
+{
+  "raw": {
+    "generated_at": "2026-11-30T21:51:42",
+    "snapshot_date": "2026-04-24",
+    "quality_score": 77.88,
+    "row_quality": 99.55,
+    "total_checks": 161,
+    "status_counts": {
+      "pass": 121,
+      "warn": 4,
+      "fail": 36
+    },
+    "dimension_scores": {
+      "schema": 90.91,
+      "completeness": 95.45,
+      "uniqueness": 38.81,
+      "validity": 86.13,
+      "consistency": 16.67,
+      "referential_integrity": 72.73,
+      "timeliness": 66.67
+    },
+    "table_scores": {
+      "advising_sessions": 80.65,
+      "assessments": 68.06,
+      "attendance": 67.57,
+      "courses": 100.0,
+      "enrolments": 51.43,
+      "finance": 91.43,
+      "lms_events": 73.68,
+      "programs": 100.0,
+      "students": 53.06,
+      "support_tickets": 79.73,
+      "term_outcomes": 100.0
+    },
+    "row_counts": {
+      "advising_sessions": 7150,
+      "assessments": 117592,
+      "attendance": 118737,
+      "courses": 120,
+      "enrolments": 29750,
+      "finance": 8439,
+      "lms_events": 119327,
+      "programs": 10,
+      "students": 3060,
+      "support_tickets": 7307,
+      "term_outcomes": 8439
+    },
+    "results": [
+      {
+        "check_id": "students.schema.columns",
+        "table": "students",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "students.schema.dtypes",
+        "table": "students",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 67043,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "students.pk.unique",
+        "table": "students",
+        "column": "student_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "student_id is unique",
+        "status": "fail",
+        "rows_checked": 3060,
+        "rows_failed": 120,
+        "fail_rate": 0.039216,
+        "sample": [
+          "NSU-2024-00004",
+          "NSU-2024-00020",
+          "NSU-2025-00118",
+          "NSU-2025-00129",
+          "NSU-2026-00184"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "students.pk.not_null",
+        "table": "students",
+        "column": "student_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "student_id is never null",
+        "status": "pass",
+        "rows_checked": 3060,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "students.completeness.nulls",
+        "table": "students",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "fail",
+        "rows_checked": 67320,
+        "rows_failed": 3060,
+        "fail_rate": 0.045455,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {
+            "email": {
+              "null_rate": 0.0252,
+              "allowed": 0.0
+            }
+          },
+          "table_null_rate": 0.0041
+        }
+      },
+      {
+        "check_id": "students.uniqueness.full_row",
+        "table": "students",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "fail",
+        "rows_checked": 3060,
+        "rows_failed": 120,
+        "fail_rate": 0.039216,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "students.pattern.email",
+        "table": "students",
+        "column": "email",
+        "dimension": "validity",
+        "severity": "high",
+        "description": "email matches its expected format",
+        "status": "fail",
+        "rows_checked": 3060,
+        "rows_failed": 87,
+        "fail_rate": 0.028431,
+        "sample": [
+          "m.chowdhury0079 at students.northfield.ac.uk",
+          "z.van dijk0099@students.northfield.ac.uk",
+          "e.weber0110 at students.northfield.ac.uk",
+          "l.van dijk0129@students.northfield.ac.uk",
+          "a.van dijk0144@students.northfield.ac.uk"
+        ],
+        "details": {
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        }
+      },
+      {
+        "check_id": "students.range.birth_date",
+        "table": "students",
+        "column": "birth_date",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "birth_date is within [1940, 2012]",
+        "status": "pass",
+        "rows_checked": 3060,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1940,
+          "max": 2012
+        }
+      },
+      {
+        "check_id": "students.allowed.gender",
+        "table": "students",
+        "column": "gender",
+        "dimension": "validity",
+        "severity": "high",
+        "description": "gender uses the controlled vocabulary",
+        "status": "fail",
+        "rows_checked": 3060,
+        "rows_failed": 43,
+        "fail_rate": 0.014052,
+        "sample": [
+          "m",
+          "nonbinary",
+          "m",
+          "F",
+          "nonbinary"
+        ],
+        "details": {
+          "unexpected_values": [
+            "F",
+            "m",
+            "nonbinary"
+          ]
+        }
+      },
+      {
+        "check_id": "students.fk.program_id",
+        "table": "students",
+        "column": "program_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "program_id resolves to programs.program_id",
+        "status": "fail",
+        "rows_checked": 3060,
+        "rows_failed": 6,
+        "fail_rate": 0.001961,
+        "sample": [
+          "P99",
+          "P99",
+          "P99",
+          "P99",
+          "P99"
+        ],
+        "details": {
+          "orphans": 6,
+          "parent_rows": 10
+        }
+      },
+      {
+        "check_id": "students.allowed.entry_term",
+        "table": "students",
+        "column": "entry_term",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "entry_term uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 3060,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "students.allowed.entry_mode",
+        "table": "students",
+        "column": "entry_mode",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "entry_mode uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 3060,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "students.allowed.scholarship",
+        "table": "students",
+        "column": "scholarship",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "scholarship uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 3060,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "students.allowed.accommodation",
+        "table": "students",
+        "column": "accommodation",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "accommodation uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 3060,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "students.range.prior_gpa",
+        "table": "students",
+        "column": "prior_gpa",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "prior_gpa is within [0.0, 4.0]",
+        "status": "pass",
+        "rows_checked": 3060,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": 4.0
+        }
+      },
+      {
+        "check_id": "students.range.age_at_entry",
+        "table": "students",
+        "column": "age_at_entry",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "age_at_entry is within [16, 70]",
+        "status": "pass",
+        "rows_checked": 3060,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 16,
+          "max": 70
+        }
+      },
+      {
+        "check_id": "programs.schema.columns",
+        "table": "programs",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "programs.schema.dtypes",
+        "table": "programs",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 70,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "programs.pk.unique",
+        "table": "programs",
+        "column": "program_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "program_id is unique",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "programs.pk.not_null",
+        "table": "programs",
+        "column": "program_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "program_id is never null",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "programs.completeness.nulls",
+        "table": "programs",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 70,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "programs.uniqueness.full_row",
+        "table": "programs",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "programs.allowed.level",
+        "table": "programs",
+        "column": "level",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "level uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "programs.range.duration_years",
+        "table": "programs",
+        "column": "duration_years",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "duration_years is within [1, 6]",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1,
+          "max": 6
+        }
+      },
+      {
+        "check_id": "programs.range.core_course_count",
+        "table": "programs",
+        "column": "core_course_count",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "core_course_count is within [1, 20]",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1,
+          "max": 20
+        }
+      },
+      {
+        "check_id": "programs.range.entry_difficulty",
+        "table": "programs",
+        "column": "entry_difficulty",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "entry_difficulty is within [0.0, 1.0]",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      {
+        "check_id": "courses.schema.columns",
+        "table": "courses",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "courses.schema.dtypes",
+        "table": "courses",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 1080,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "courses.pk.unique",
+        "table": "courses",
+        "column": "course_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "course_id is unique",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "courses.pk.not_null",
+        "table": "courses",
+        "column": "course_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "course_id is never null",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "courses.completeness.nulls",
+        "table": "courses",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 1080,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "courses.uniqueness.full_row",
+        "table": "courses",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "courses.fk.program_id",
+        "table": "courses",
+        "column": "program_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "program_id resolves to programs.program_id",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 10
+        }
+      },
+      {
+        "check_id": "courses.range.credits",
+        "table": "courses",
+        "column": "credits",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "credits is within [5, 40]",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 5,
+          "max": 40
+        }
+      },
+      {
+        "check_id": "courses.allowed.level",
+        "table": "courses",
+        "column": "level",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "level uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "courses.allowed.term_offered",
+        "table": "courses",
+        "column": "term_offered",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_offered uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "courses.range.typical_class_size",
+        "table": "courses",
+        "column": "typical_class_size",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "typical_class_size is within [5, 400]",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 5,
+          "max": 400
+        }
+      },
+      {
+        "check_id": "enrolments.schema.columns",
+        "table": "enrolments",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "enrolments.schema.dtypes",
+        "table": "enrolments",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "fail",
+        "rows_checked": 297500,
+        "rows_failed": 5900,
+        "fail_rate": 0.019832,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {
+            "credits": 590
+          },
+          "per_column_rate": {
+            "credits": 0.01983
+          }
+        }
+      },
+      {
+        "check_id": "enrolments.pk.unique",
+        "table": "enrolments",
+        "column": "enrolment_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "enrolment_id is unique",
+        "status": "fail",
+        "rows_checked": 29750,
+        "rows_failed": 472,
+        "fail_rate": 0.015866,
+        "sample": [
+          "ENR-000074",
+          "ENR-000287",
+          "ENR-000383",
+          "ENR-000413",
+          "ENR-000485"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "enrolments.pk.not_null",
+        "table": "enrolments",
+        "column": "enrolment_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "enrolment_id is never null",
+        "status": "pass",
+        "rows_checked": 29750,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "enrolments.completeness.nulls",
+        "table": "enrolments",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 297500,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "enrolments.uniqueness.full_row",
+        "table": "enrolments",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "fail",
+        "rows_checked": 29750,
+        "rows_failed": 446,
+        "fail_rate": 0.014992,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "enrolments.fk.student_id",
+        "table": "enrolments",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "fail",
+        "rows_checked": 29750,
+        "rows_failed": 15,
+        "fail_rate": 0.000504,
+        "sample": [
+          "NSU-1999-99999",
+          "NSU-1999-99999",
+          "NSU-1999-99999",
+          "NSU-1999-99999",
+          "NSU-1999-99999"
+        ],
+        "details": {
+          "orphans": 15,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "enrolments.fk.course_id",
+        "table": "enrolments",
+        "column": "course_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "course_id resolves to courses.course_id",
+        "status": "pass",
+        "rows_checked": 29750,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 120
+        }
+      },
+      {
+        "check_id": "enrolments.allowed.term_name",
+        "table": "enrolments",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "fail",
+        "rows_checked": 29750,
+        "rows_failed": 301,
+        "fail_rate": 0.010118,
+        "sample": [
+          "Spring 2026",
+          "spring26",
+          "Spring 2025",
+          "Fall 2025",
+          "fall24"
+        ],
+        "details": {
+          "unexpected_values": [
+            "Fall 2024",
+            "Fall 2025",
+            "Spring 2025",
+            "Spring 2026",
+            "fall24",
+            "fall25",
+            "spring25",
+            "spring26"
+          ]
+        }
+      },
+      {
+        "check_id": "enrolments.range.credits",
+        "table": "enrolments",
+        "column": "credits",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "credits is within [5, 40]",
+        "status": "pass",
+        "rows_checked": 29750,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 5,
+          "max": 40
+        }
+      },
+      {
+        "check_id": "enrolments.allowed.status",
+        "table": "enrolments",
+        "column": "status",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "status uses the controlled vocabulary",
+        "status": "fail",
+        "rows_checked": 29750,
+        "rows_failed": 396,
+        "fail_rate": 0.013311,
+        "sample": [
+          "Complted",
+          "Withdaw",
+          "Withdaw",
+          "Complted",
+          "Withdaw"
+        ],
+        "details": {
+          "unexpected_values": [
+            "Complted",
+            "Withdaw"
+          ]
+        }
+      },
+      {
+        "check_id": "assessments.schema.columns",
+        "table": "assessments",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "assessments.schema.dtypes",
+        "table": "assessments",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "fail",
+        "rows_checked": 1055972,
+        "rows_failed": 31605,
+        "fail_rate": 0.02993,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {
+            "score": 3449
+          },
+          "per_column_rate": {
+            "score": 0.02993
+          }
+        }
+      },
+      {
+        "check_id": "assessments.pk.unique",
+        "table": "assessments",
+        "column": "assessment_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "assessment_id is unique",
+        "status": "fail",
+        "rows_checked": 117592,
+        "rows_failed": 936,
+        "fail_rate": 0.00796,
+        "sample": [
+          "ASM-0000484",
+          "ASM-0000530",
+          "ASM-0000545",
+          "ASM-0000603",
+          "ASM-0000694"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "assessments.pk.not_null",
+        "table": "assessments",
+        "column": "assessment_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "assessment_id is never null",
+        "status": "pass",
+        "rows_checked": 117592,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "assessments.completeness.nulls",
+        "table": "assessments",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 1058328,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0022
+        }
+      },
+      {
+        "check_id": "assessments.uniqueness.full_row",
+        "table": "assessments",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "fail",
+        "rows_checked": 117592,
+        "rows_failed": 936,
+        "fail_rate": 0.00796,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "assessments.fk.enrolment_id",
+        "table": "assessments",
+        "column": "enrolment_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "enrolment_id resolves to enrolments.enrolment_id",
+        "status": "pass",
+        "rows_checked": 117592,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 29514
+        }
+      },
+      {
+        "check_id": "assessments.allowed.assessment_type",
+        "table": "assessments",
+        "column": "assessment_type",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "assessment_type uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 117592,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "assessments.range.week",
+        "table": "assessments",
+        "column": "week",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "week is within [1, 14]",
+        "status": "pass",
+        "rows_checked": 117592,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1,
+          "max": 14
+        }
+      },
+      {
+        "check_id": "assessments.range.weight",
+        "table": "assessments",
+        "column": "weight",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "weight is within [0.0, 1.0]",
+        "status": "pass",
+        "rows_checked": 117592,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      {
+        "check_id": "assessments.range.score",
+        "table": "assessments",
+        "column": "score",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "score is within [0.0, 100.0]",
+        "status": "pass",
+        "rows_checked": 117592,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": 100.0
+        }
+      },
+      {
+        "check_id": "assessments.range.max_score",
+        "table": "assessments",
+        "column": "max_score",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "max_score is within [1.0, None]",
+        "status": "pass",
+        "rows_checked": 117592,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1.0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "assessments.range.days_late",
+        "table": "assessments",
+        "column": "days_late",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "days_late is within [0, None]",
+        "status": "pass",
+        "rows_checked": 117592,
+        "rows_failed": 25,
+        "fail_rate": 0.000213,
+        "sample": [
+          "-3",
+          "-3",
+          "-3",
+          "-3",
+          "-3"
+        ],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "attendance.schema.columns",
+        "table": "attendance",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "attendance.schema.dtypes",
+        "table": "attendance",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 828796,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "attendance.pk.unique",
+        "table": "attendance",
+        "column": "attendance_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "attendance_id is unique",
+        "status": "fail",
+        "rows_checked": 118737,
+        "rows_failed": 1182,
+        "fail_rate": 0.009955,
+        "sample": [
+          "ATT-0000024",
+          "ATT-0000049",
+          "ATT-0000147",
+          "ATT-0000288",
+          "ATT-0000863"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "attendance.pk.not_null",
+        "table": "attendance",
+        "column": "attendance_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "attendance_id is never null",
+        "status": "pass",
+        "rows_checked": 118737,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "attendance.completeness.nulls",
+        "table": "attendance",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 831159,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0028
+        }
+      },
+      {
+        "check_id": "attendance.uniqueness.full_row",
+        "table": "attendance",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "fail",
+        "rows_checked": 118737,
+        "rows_failed": 1156,
+        "fail_rate": 0.009736,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "attendance.fk.student_id",
+        "table": "attendance",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "pass",
+        "rows_checked": 118737,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "attendance.allowed.term_name",
+        "table": "attendance",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 118737,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "attendance.range.week",
+        "table": "attendance",
+        "column": "week",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "week is within [1, 14]",
+        "status": "pass",
+        "rows_checked": 118737,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1,
+          "max": 14
+        }
+      },
+      {
+        "check_id": "attendance.range.sessions_scheduled",
+        "table": "attendance",
+        "column": "sessions_scheduled",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "sessions_scheduled is within [0, 10]",
+        "status": "pass",
+        "rows_checked": 118737,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": 10
+        }
+      },
+      {
+        "check_id": "attendance.range.sessions_attended",
+        "table": "attendance",
+        "column": "sessions_attended",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "sessions_attended is within [0, 10]",
+        "status": "pass",
+        "rows_checked": 118737,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": 10
+        }
+      },
+      {
+        "check_id": "attendance.range.attendance_rate",
+        "table": "attendance",
+        "column": "attendance_rate",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "attendance_rate is within [0.0, 1.0]",
+        "status": "pass",
+        "rows_checked": 118737,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      {
+        "check_id": "lms_events.schema.columns",
+        "table": "lms_events",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "lms_events.schema.dtypes",
+        "table": "lms_events",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 1193270,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "lms_events.pk.unique",
+        "table": "lms_events",
+        "column": "event_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "event_id is unique",
+        "status": "fail",
+        "rows_checked": 119327,
+        "rows_failed": 2362,
+        "fail_rate": 0.019794,
+        "sample": [
+          "LMS-0000026",
+          "LMS-0000044",
+          "LMS-0000051",
+          "LMS-0000094",
+          "LMS-0000262"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "lms_events.pk.not_null",
+        "table": "lms_events",
+        "column": "event_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "event_id is never null",
+        "status": "pass",
+        "rows_checked": 119327,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "lms_events.completeness.nulls",
+        "table": "lms_events",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 1193270,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "lms_events.uniqueness.full_row",
+        "table": "lms_events",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "fail",
+        "rows_checked": 119327,
+        "rows_failed": 2362,
+        "fail_rate": 0.019794,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "lms_events.fk.student_id",
+        "table": "lms_events",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "fail",
+        "rows_checked": 119327,
+        "rows_failed": 12,
+        "fail_rate": 0.000101,
+        "sample": [
+          "NSU-1999-88888",
+          "NSU-1999-88888",
+          "NSU-1999-88888",
+          "NSU-1999-88888",
+          "NSU-1999-88888"
+        ],
+        "details": {
+          "orphans": 12,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "lms_events.allowed.term_name",
+        "table": "lms_events",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 119327,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "lms_events.range.week",
+        "table": "lms_events",
+        "column": "week",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "week is within [1, 14]",
+        "status": "pass",
+        "rows_checked": 119327,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1,
+          "max": 14
+        }
+      },
+      {
+        "check_id": "lms_events.range.active_days",
+        "table": "lms_events",
+        "column": "active_days",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "active_days is within [0, 7]",
+        "status": "pass",
+        "rows_checked": 119327,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": 7
+        }
+      },
+      {
+        "check_id": "lms_events.range.video_minutes",
+        "table": "lms_events",
+        "column": "video_minutes",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "video_minutes is within [0.0, None]",
+        "status": "pass",
+        "rows_checked": 119327,
+        "rows_failed": 15,
+        "fail_rate": 0.000126,
+        "sample": [
+          "-12.5",
+          "-12.5",
+          "-12.5",
+          "-12.5",
+          "-12.5"
+        ],
+        "details": {
+          "min": 0.0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "lms_events.range.forum_posts",
+        "table": "lms_events",
+        "column": "forum_posts",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "forum_posts is within [0, None]",
+        "status": "pass",
+        "rows_checked": 119327,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "lms_events.range.resource_views",
+        "table": "lms_events",
+        "column": "resource_views",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "resource_views is within [0, None]",
+        "status": "pass",
+        "rows_checked": 119327,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "lms_events.range.submissions_on_time",
+        "table": "lms_events",
+        "column": "submissions_on_time",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "submissions_on_time is within [0, 5]",
+        "status": "pass",
+        "rows_checked": 119327,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": 5
+        }
+      },
+      {
+        "check_id": "lms_events.range.submissions_late",
+        "table": "lms_events",
+        "column": "submissions_late",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "submissions_late is within [0, 5]",
+        "status": "pass",
+        "rows_checked": 119327,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": 5
+        }
+      },
+      {
+        "check_id": "advising_sessions.schema.columns",
+        "table": "advising_sessions",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "advising_sessions.schema.dtypes",
+        "table": "advising_sessions",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 64061,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "advising_sessions.pk.unique",
+        "table": "advising_sessions",
+        "column": "session_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "session_id is unique",
+        "status": "fail",
+        "rows_checked": 7150,
+        "rows_failed": 72,
+        "fail_rate": 0.01007,
+        "sample": [
+          "SES-000150",
+          "SES-000570",
+          "SES-000583",
+          "SES-000691",
+          "SES-000737"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "advising_sessions.pk.not_null",
+        "table": "advising_sessions",
+        "column": "session_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "session_id is never null",
+        "status": "pass",
+        "rows_checked": 7150,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "advising_sessions.completeness.nulls",
+        "table": "advising_sessions",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 64350,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0045
+        }
+      },
+      {
+        "check_id": "advising_sessions.uniqueness.full_row",
+        "table": "advising_sessions",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "fail",
+        "rows_checked": 7150,
+        "rows_failed": 72,
+        "fail_rate": 0.01007,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "advising_sessions.fk.student_id",
+        "table": "advising_sessions",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "pass",
+        "rows_checked": 7150,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "advising_sessions.allowed.term_name",
+        "table": "advising_sessions",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7150,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "advising_sessions.allowed.reason",
+        "table": "advising_sessions",
+        "column": "reason",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "reason uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7150,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "advising_sessions.range.duration_min",
+        "table": "advising_sessions",
+        "column": "duration_min",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "duration_min is within [5, 180]",
+        "status": "pass",
+        "rows_checked": 7150,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 5,
+          "max": 180
+        }
+      },
+      {
+        "check_id": "advising_sessions.allowed.mode",
+        "table": "advising_sessions",
+        "column": "mode",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "mode uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7150,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "support_tickets.schema.columns",
+        "table": "support_tickets",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "support_tickets.schema.dtypes",
+        "table": "support_tickets",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 72195,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "support_tickets.pk.unique",
+        "table": "support_tickets",
+        "column": "ticket_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "ticket_id is unique",
+        "status": "fail",
+        "rows_checked": 7307,
+        "rows_failed": 144,
+        "fail_rate": 0.019707,
+        "sample": [
+          "TKT-000100",
+          "TKT-000155",
+          "TKT-000273",
+          "TKT-000392",
+          "TKT-000654"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "support_tickets.pk.not_null",
+        "table": "support_tickets",
+        "column": "ticket_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "ticket_id is never null",
+        "status": "pass",
+        "rows_checked": 7307,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "support_tickets.completeness.nulls",
+        "table": "support_tickets",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 73070,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.012
+        }
+      },
+      {
+        "check_id": "support_tickets.uniqueness.full_row",
+        "table": "support_tickets",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "fail",
+        "rows_checked": 7307,
+        "rows_failed": 144,
+        "fail_rate": 0.019707,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "support_tickets.fk.student_id",
+        "table": "support_tickets",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "pass",
+        "rows_checked": 7307,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "support_tickets.allowed.term_name",
+        "table": "support_tickets",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7307,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "support_tickets.allowed.category",
+        "table": "support_tickets",
+        "column": "category",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "category uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7307,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "support_tickets.allowed.priority",
+        "table": "support_tickets",
+        "column": "priority",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "priority uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7307,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "support_tickets.allowed.status",
+        "table": "support_tickets",
+        "column": "status",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "status uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7307,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "support_tickets.range.resolution_hours",
+        "table": "support_tickets",
+        "column": "resolution_hours",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "resolution_hours is within [0.0, None]",
+        "status": "pass",
+        "rows_checked": 7307,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "support_tickets.range.satisfaction",
+        "table": "support_tickets",
+        "column": "satisfaction",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "satisfaction is within [1, 5]",
+        "status": "pass",
+        "rows_checked": 7307,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1,
+          "max": 5
+        }
+      },
+      {
+        "check_id": "finance.schema.columns",
+        "table": "finance",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "finance.schema.dtypes",
+        "table": "finance",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 75698,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "finance.pk.unique",
+        "table": "finance",
+        "column": "finance_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "finance_id is unique",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "finance.pk.not_null",
+        "table": "finance",
+        "column": "finance_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "finance_id is never null",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "finance.completeness.nulls",
+        "table": "finance",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 75951,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0033
+        }
+      },
+      {
+        "check_id": "finance.uniqueness.full_row",
+        "table": "finance",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "finance.fk.student_id",
+        "table": "finance",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "finance.allowed.term_name",
+        "table": "finance",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "finance.range.tuition_due",
+        "table": "finance",
+        "column": "tuition_due",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "tuition_due is within [0.0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "finance.range.scholarship_amount",
+        "table": "finance",
+        "column": "scholarship_amount",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "scholarship_amount is within [0.0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "finance.range.amount_paid",
+        "table": "finance",
+        "column": "amount_paid",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "amount_paid is within [0.0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "finance.range.days_late_payment",
+        "table": "finance",
+        "column": "days_late_payment",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "days_late_payment is within [0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 10,
+        "fail_rate": 0.001185,
+        "sample": [
+          "-5",
+          "-5",
+          "-5",
+          "-5",
+          "-5"
+        ],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "term_outcomes.schema.columns",
+        "table": "term_outcomes",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "term_outcomes.schema.dtypes",
+        "table": "term_outcomes",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 84390,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "term_outcomes.pk.unique",
+        "table": "term_outcomes",
+        "column": "outcome_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "outcome_id is unique",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "term_outcomes.pk.not_null",
+        "table": "term_outcomes",
+        "column": "outcome_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "outcome_id is never null",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "term_outcomes.completeness.nulls",
+        "table": "term_outcomes",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 84390,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "term_outcomes.uniqueness.full_row",
+        "table": "term_outcomes",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "term_outcomes.fk.student_id",
+        "table": "term_outcomes",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "term_outcomes.allowed.term_name",
+        "table": "term_outcomes",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "term_outcomes.range.term_gpa",
+        "table": "term_outcomes",
+        "column": "term_gpa",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_gpa is within [0.0, 4.0]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": 4.0
+        }
+      },
+      {
+        "check_id": "term_outcomes.range.credits_earned",
+        "table": "term_outcomes",
+        "column": "credits_earned",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "credits_earned is within [0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "term_outcomes.range.courses_enrolled",
+        "table": "term_outcomes",
+        "column": "courses_enrolled",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "courses_enrolled is within [0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "term_outcomes.range.courses_withdrawn",
+        "table": "term_outcomes",
+        "column": "courses_withdrawn",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "courses_withdrawn is within [0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "term_outcomes.allowed.at_risk",
+        "table": "term_outcomes",
+        "column": "at_risk",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "at_risk uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "attendance.uniqueness.student_id_term_name_week",
+        "table": "attendance",
+        "column": "student_id,term_name,week",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "Composite key (student_id, term_name, week) is unique",
+        "status": "fail",
+        "rows_checked": 118737,
+        "rows_failed": 1182,
+        "fail_rate": 0.009955,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "lms_events.uniqueness.student_id_term_name_week",
+        "table": "lms_events",
+        "column": "student_id,term_name,week",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "Composite key (student_id, term_name, week) is unique",
+        "status": "fail",
+        "rows_checked": 119327,
+        "rows_failed": 2362,
+        "fail_rate": 0.019794,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "finance.uniqueness.student_id_term_name",
+        "table": "finance",
+        "column": "student_id,term_name",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "Composite key (student_id, term_name) is unique",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "enrolments.uniqueness.student_id_course_id_term_name",
+        "table": "enrolments",
+        "column": "student_id,course_id,term_name",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "Composite key (student_id, course_id, term_name) is unique",
+        "status": "fail",
+        "rows_checked": 29750,
+        "rows_failed": 460,
+        "fail_rate": 0.015462,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "term_outcomes.uniqueness.student_id_term_name",
+        "table": "term_outcomes",
+        "column": "student_id,term_name",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "Composite key (student_id, term_name) is unique",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "courses.uniqueness.program_id_level_course_title",
+        "table": "courses",
+        "column": "program_id,level,course_title",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "Composite key (program_id, level, course_title) is unique",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "advising_sessions.consistency.notes_hygiene",
+        "table": "advising_sessions",
+        "column": "notes",
+        "dimension": "consistency",
+        "severity": "low",
+        "description": "notes is free of markup, emoji, padding and casing artefacts",
+        "status": "fail",
+        "rows_checked": 6861,
+        "rows_failed": 533,
+        "fail_rate": 0.077685,
+        "sample": [
+          "<p>Student disclosed caring responsibilities at home; referred to the wellbeing service.</p>&nbsp;",
+          "<p>Attendance flagged at 62 percent for the first six weeks; agreed a morning routine and weekly check-in. Referred to t",
+          "<p>Agreed to attend catch-up sessions and to email the module lead after each class.</p>&nbsp;",
+          "<p>Missed three consecutive seminars; discussed transport issues and referred to the campus travel fund.</p>&nbsp;",
+          "<p>Student reported illness during weeks four and five; medical evidence requested for the record.</p>&nbsp;"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "support_tickets.consistency.comment_hygiene",
+        "table": "support_tickets",
+        "column": "comment",
+        "dimension": "consistency",
+        "severity": "low",
+        "description": "comment is free of markup, emoji, padding and casing artefacts",
+        "status": "warn",
+        "rows_checked": 7307,
+        "rows_failed": 294,
+        "fail_rate": 0.040235,
+        "sample": [
+          "<div>Mould reported in the bathroom and maintenance has not attended.</div> 💡",
+          "<div>Heating has not worked in the flat for five days.</div> 💡",
+          "<div>Requesting an extension due to a family emergency. Asked whether withdrawing from one module would affect the schol",
+          "<div>Feeling overwhelmed with the workload and sleeping badly. Student mentioned missing several classes and falling beh",
+          "<div>Library hold is still active although the balance was cleared last week.</div> 💡"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "students.consistency.first_name_hygiene",
+        "table": "students",
+        "column": "first_name",
+        "dimension": "consistency",
+        "severity": "low",
+        "description": "first_name is free of markup, emoji, padding and casing artefacts",
+        "status": "warn",
+        "rows_checked": 3060,
+        "rows_failed": 124,
+        "fail_rate": 0.040523,
+        "sample": [
+          " Grace  ",
+          " Ravi  ",
+          " Daniel  ",
+          " Sara  ",
+          " Marcus  "
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "students.consistency.last_name_hygiene",
+        "table": "students",
+        "column": "last_name",
+        "dimension": "consistency",
+        "severity": "low",
+        "description": "last_name is free of markup, emoji, padding and casing artefacts",
+        "status": "warn",
+        "rows_checked": 3060,
+        "rows_failed": 124,
+        "fail_rate": 0.040523,
+        "sample": [
+          "LARSEN",
+          "YILMAZ",
+          "MENSAH",
+          "MWANGI",
+          "BAUER"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "students.consistency.city_hygiene",
+        "table": "students",
+        "column": "city",
+        "dimension": "consistency",
+        "severity": "low",
+        "description": "city is free of markup, emoji, padding and casing artefacts",
+        "status": "fail",
+        "rows_checked": 3060,
+        "rows_failed": 414,
+        "fail_rate": 0.135294,
+        "sample": [
+          "  Marlowe ",
+          "eldermere",
+          "riverton",
+          "HOLLOWCOMBE",
+          "  Kingsport "
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "students.timeliness.record_updated_at",
+        "table": "students",
+        "column": "record_updated_at",
+        "dimension": "timeliness",
+        "severity": "medium",
+        "description": "record_updated_at parses and falls inside the 180-day freshness window",
+        "status": "fail",
+        "rows_checked": 3060,
+        "rows_failed": 71,
+        "fail_rate": 0.023203,
+        "sample": [
+          "05/04/2026 22:16",
+          "06/03/2026 17:10",
+          "05/02/2026 02:16",
+          "12/02/2026 03:15",
+          "07/01/2026 16:23"
+        ],
+        "details": {
+          "unparseable": 0,
+          "stale": 0,
+          "future": 71
+        }
+      },
+      {
+        "check_id": "students.consistency.record_updated_at_iso8601",
+        "table": "students",
+        "column": "record_updated_at",
+        "dimension": "consistency",
+        "severity": "medium",
+        "description": "record_updated_at is stored as ISO-8601 rather than a locale format",
+        "status": "fail",
+        "rows_checked": 3060,
+        "rows_failed": 302,
+        "fail_rate": 0.098693,
+        "sample": [
+          "05/04/2026 22:16",
+          "06/03/2026 17:10",
+          "21/03/2026 07:54",
+          "04/04/2026 06:57",
+          "28/12/2025 10:29"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "support_tickets.consistency.created_at_iso8601",
+        "table": "support_tickets",
+        "column": "created_at",
+        "dimension": "consistency",
+        "severity": "medium",
+        "description": "created_at is stored as ISO-8601 rather than a locale format",
+        "status": "fail",
+        "rows_checked": 7307,
+        "rows_failed": 220,
+        "fail_rate": 0.030108,
+        "sample": [
+          "10/09/2024 00:00",
+          "27/02/2026 00:00",
+          "29/11/2024 00:00",
+          "22/01/2025 00:00",
+          "31/03/2025 00:00"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "attendance.rule.attended_le_scheduled",
+        "table": "attendance",
+        "column": "*",
+        "dimension": "validity",
+        "severity": "high",
+        "description": "Attendance never exceeds the number of scheduled sessions",
+        "status": "fail",
+        "rows_checked": 118737,
+        "rows_failed": 472,
+        "fail_rate": 0.003975,
+        "sample": [
+          "5",
+          "5",
+          "5",
+          "7",
+          "6"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "attendance.rule.rate_matches_counts",
+        "table": "attendance",
+        "column": "*",
+        "dimension": "consistency",
+        "severity": "medium",
+        "description": "attendance_rate equals attended / scheduled",
+        "status": "fail",
+        "rows_checked": 118737,
+        "rows_failed": 605,
+        "fail_rate": 0.005095,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "assessments.rule.score_le_max",
+        "table": "assessments",
+        "column": "*",
+        "dimension": "validity",
+        "severity": "high",
+        "description": "Awarded marks never exceed the maximum available",
+        "status": "fail",
+        "rows_checked": 117592,
+        "rows_failed": 38,
+        "fail_rate": 0.000323,
+        "sample": [
+          "120.0",
+          "120.0",
+          "120.0",
+          "120.0",
+          "120.0"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "assessments.rule.weights_sum_to_one",
+        "table": "assessments",
+        "column": "*",
+        "dimension": "consistency",
+        "severity": "low",
+        "description": "Component weights sum to 100% per enrolment",
+        "status": "warn",
+        "rows_checked": 117592,
+        "rows_failed": 3776,
+        "fail_rate": 0.032111,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "finance.rule.paid_le_payable",
+        "table": "finance",
+        "column": "*",
+        "dimension": "validity",
+        "severity": "high",
+        "description": "Payments never exceed tuition net of scholarships",
+        "status": "fail",
+        "rows_checked": 8439,
+        "rows_failed": 169,
+        "fail_rate": 0.020026,
+        "sample": [
+          "9999.0",
+          "9999.0",
+          "9999.0",
+          "9999.0",
+          "9999.0"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "enrolments.rule.registration_before_term",
+        "table": "enrolments",
+        "column": "*",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "Registration happens on or before the first teaching day",
+        "status": "pass",
+        "rows_checked": 29750,
+        "rows_failed": 6,
+        "fail_rate": 0.000202,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "enrolments.rule.census_after_start",
+        "table": "enrolments",
+        "column": "*",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "Census date falls after the first teaching day",
+        "status": "pass",
+        "rows_checked": 29750,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "advising.rule.session_in_term",
+        "table": "advising_sessions",
+        "column": "*",
+        "dimension": "timeliness",
+        "severity": "medium",
+        "description": "Advising sessions fall inside their teaching term",
+        "status": "pass",
+        "rows_checked": 7150,
+        "rows_failed": 5,
+        "fail_rate": 0.000699,
+        "sample": [
+          "2023-01-15 00:00:00",
+          "2023-01-15 00:00:00",
+          "2023-01-15 00:00:00",
+          "2023-01-15 00:00:00",
+          "2023-01-15 00:00:00"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "students.rule.age_at_entry",
+        "table": "students",
+        "column": "*",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "Students are at least 15 years old at enrolment",
+        "status": "pass",
+        "rows_checked": 3060,
+        "rows_failed": 12,
+        "fail_rate": 0.003922,
+        "sample": [
+          "2026-12-20 00:00:00",
+          "2026-12-20 00:00:00",
+          "2026-12-20 00:00:00",
+          "2026-12-20 00:00:00",
+          "2026-12-20 00:00:00"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "support_tickets.rule.created_in_window",
+        "table": "support_tickets",
+        "column": "*",
+        "dimension": "timeliness",
+        "severity": "medium",
+        "description": "Tickets were created inside the extract window",
+        "status": "pass",
+        "rows_checked": 7307,
+        "rows_failed": 19,
+        "fail_rate": 0.0026,
+        "sample": [
+          "06/03/2026 00:00",
+          "04/10/2024 00:00",
+          "04/12/2024 00:00",
+          "10/02/2026 00:00",
+          "04/09/2024 00:00"
+        ],
+        "details": {}
+      }
+    ]
+  },
+  "clean": {
+    "generated_at": "2026-11-30T21:51:45",
+    "snapshot_date": "2026-04-24",
+    "quality_score": 100.0,
+    "row_quality": 100.0,
+    "total_checks": 161,
+    "status_counts": {
+      "pass": 161,
+      "warn": 0,
+      "fail": 0
+    },
+    "dimension_scores": {
+      "schema": 100.0,
+      "completeness": 100.0,
+      "uniqueness": 100.0,
+      "validity": 100.0,
+      "consistency": 100.0,
+      "referential_integrity": 100.0,
+      "timeliness": 100.0
+    },
+    "table_scores": {
+      "advising_sessions": 100.0,
+      "assessments": 100.0,
+      "attendance": 100.0,
+      "courses": 100.0,
+      "enrolments": 100.0,
+      "finance": 100.0,
+      "lms_events": 100.0,
+      "programs": 100.0,
+      "students": 100.0,
+      "support_tickets": 100.0,
+      "term_outcomes": 100.0
+    },
+    "row_counts": {
+      "programs": 10,
+      "courses": 120,
+      "students": 3000,
+      "enrolments": 29500,
+      "assessments": 117068,
+      "attendance": 118146,
+      "lms_events": 118134,
+      "advising_sessions": 7114,
+      "support_tickets": 7235,
+      "finance": 8439,
+      "term_outcomes": 8439
+    },
+    "results": [
+      {
+        "check_id": "students.schema.columns",
+        "table": "students",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "students.schema.dtypes",
+        "table": "students",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 65628,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "students.pk.unique",
+        "table": "students",
+        "column": "student_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "student_id is unique",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "students.pk.not_null",
+        "table": "students",
+        "column": "student_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "student_id is never null",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "students.completeness.nulls",
+        "table": "students",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 66000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0056
+        }
+      },
+      {
+        "check_id": "students.uniqueness.full_row",
+        "table": "students",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "students.pattern.email",
+        "table": "students",
+        "column": "email",
+        "dimension": "validity",
+        "severity": "high",
+        "description": "email matches its expected format",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        }
+      },
+      {
+        "check_id": "students.range.birth_date",
+        "table": "students",
+        "column": "birth_date",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "birth_date is within [1940, 2012]",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1940,
+          "max": 2012
+        }
+      },
+      {
+        "check_id": "students.allowed.gender",
+        "table": "students",
+        "column": "gender",
+        "dimension": "validity",
+        "severity": "high",
+        "description": "gender uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "students.fk.program_id",
+        "table": "students",
+        "column": "program_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "program_id resolves to programs.program_id",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 10
+        }
+      },
+      {
+        "check_id": "students.allowed.entry_term",
+        "table": "students",
+        "column": "entry_term",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "entry_term uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "students.allowed.entry_mode",
+        "table": "students",
+        "column": "entry_mode",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "entry_mode uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "students.allowed.scholarship",
+        "table": "students",
+        "column": "scholarship",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "scholarship uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "students.allowed.accommodation",
+        "table": "students",
+        "column": "accommodation",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "accommodation uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "students.range.prior_gpa",
+        "table": "students",
+        "column": "prior_gpa",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "prior_gpa is within [0.0, 4.0]",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": 4.0
+        }
+      },
+      {
+        "check_id": "students.range.age_at_entry",
+        "table": "students",
+        "column": "age_at_entry",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "age_at_entry is within [16, 70]",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 16,
+          "max": 70
+        }
+      },
+      {
+        "check_id": "programs.schema.columns",
+        "table": "programs",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "programs.schema.dtypes",
+        "table": "programs",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 70,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "programs.pk.unique",
+        "table": "programs",
+        "column": "program_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "program_id is unique",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "programs.pk.not_null",
+        "table": "programs",
+        "column": "program_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "program_id is never null",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "programs.completeness.nulls",
+        "table": "programs",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 70,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "programs.uniqueness.full_row",
+        "table": "programs",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "programs.allowed.level",
+        "table": "programs",
+        "column": "level",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "level uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "programs.range.duration_years",
+        "table": "programs",
+        "column": "duration_years",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "duration_years is within [1, 6]",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1,
+          "max": 6
+        }
+      },
+      {
+        "check_id": "programs.range.core_course_count",
+        "table": "programs",
+        "column": "core_course_count",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "core_course_count is within [1, 20]",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1,
+          "max": 20
+        }
+      },
+      {
+        "check_id": "programs.range.entry_difficulty",
+        "table": "programs",
+        "column": "entry_difficulty",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "entry_difficulty is within [0.0, 1.0]",
+        "status": "pass",
+        "rows_checked": 10,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      {
+        "check_id": "courses.schema.columns",
+        "table": "courses",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "courses.schema.dtypes",
+        "table": "courses",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 1080,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "courses.pk.unique",
+        "table": "courses",
+        "column": "course_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "course_id is unique",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "courses.pk.not_null",
+        "table": "courses",
+        "column": "course_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "course_id is never null",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "courses.completeness.nulls",
+        "table": "courses",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 1080,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "courses.uniqueness.full_row",
+        "table": "courses",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "courses.fk.program_id",
+        "table": "courses",
+        "column": "program_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "program_id resolves to programs.program_id",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 10
+        }
+      },
+      {
+        "check_id": "courses.range.credits",
+        "table": "courses",
+        "column": "credits",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "credits is within [5, 40]",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 5,
+          "max": 40
+        }
+      },
+      {
+        "check_id": "courses.allowed.level",
+        "table": "courses",
+        "column": "level",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "level uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "courses.allowed.term_offered",
+        "table": "courses",
+        "column": "term_offered",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_offered uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "courses.range.typical_class_size",
+        "table": "courses",
+        "column": "typical_class_size",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "typical_class_size is within [5, 400]",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 5,
+          "max": 400
+        }
+      },
+      {
+        "check_id": "enrolments.schema.columns",
+        "table": "enrolments",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "enrolments.schema.dtypes",
+        "table": "enrolments",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 294994,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "enrolments.pk.unique",
+        "table": "enrolments",
+        "column": "enrolment_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "enrolment_id is unique",
+        "status": "pass",
+        "rows_checked": 29500,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "enrolments.pk.not_null",
+        "table": "enrolments",
+        "column": "enrolment_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "enrolment_id is never null",
+        "status": "pass",
+        "rows_checked": 29500,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "enrolments.completeness.nulls",
+        "table": "enrolments",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 295000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "enrolments.uniqueness.full_row",
+        "table": "enrolments",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 29500,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "enrolments.fk.student_id",
+        "table": "enrolments",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "pass",
+        "rows_checked": 29500,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "enrolments.fk.course_id",
+        "table": "enrolments",
+        "column": "course_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "course_id resolves to courses.course_id",
+        "status": "pass",
+        "rows_checked": 29500,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 120
+        }
+      },
+      {
+        "check_id": "enrolments.allowed.term_name",
+        "table": "enrolments",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 29500,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "enrolments.range.credits",
+        "table": "enrolments",
+        "column": "credits",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "credits is within [5, 40]",
+        "status": "pass",
+        "rows_checked": 29500,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 5,
+          "max": 40
+        }
+      },
+      {
+        "check_id": "enrolments.allowed.status",
+        "table": "enrolments",
+        "column": "status",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "status uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 29500,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "assessments.schema.columns",
+        "table": "assessments",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "assessments.schema.dtypes",
+        "table": "assessments",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 1051272,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "assessments.pk.unique",
+        "table": "assessments",
+        "column": "assessment_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "assessment_id is unique",
+        "status": "pass",
+        "rows_checked": 117068,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "assessments.pk.not_null",
+        "table": "assessments",
+        "column": "assessment_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "assessment_id is never null",
+        "status": "pass",
+        "rows_checked": 117068,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "assessments.completeness.nulls",
+        "table": "assessments",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 1053612,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0022
+        }
+      },
+      {
+        "check_id": "assessments.uniqueness.full_row",
+        "table": "assessments",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 117068,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "assessments.fk.enrolment_id",
+        "table": "assessments",
+        "column": "enrolment_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "enrolment_id resolves to enrolments.enrolment_id",
+        "status": "pass",
+        "rows_checked": 117068,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 29500
+        }
+      },
+      {
+        "check_id": "assessments.allowed.assessment_type",
+        "table": "assessments",
+        "column": "assessment_type",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "assessment_type uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 117068,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "assessments.range.week",
+        "table": "assessments",
+        "column": "week",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "week is within [1, 14]",
+        "status": "pass",
+        "rows_checked": 117068,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1,
+          "max": 14
+        }
+      },
+      {
+        "check_id": "assessments.range.weight",
+        "table": "assessments",
+        "column": "weight",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "weight is within [0.0, 1.0]",
+        "status": "pass",
+        "rows_checked": 117068,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      {
+        "check_id": "assessments.range.score",
+        "table": "assessments",
+        "column": "score",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "score is within [0.0, 100.0]",
+        "status": "pass",
+        "rows_checked": 117068,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": 100.0
+        }
+      },
+      {
+        "check_id": "assessments.range.max_score",
+        "table": "assessments",
+        "column": "max_score",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "max_score is within [1.0, None]",
+        "status": "pass",
+        "rows_checked": 117068,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1.0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "assessments.range.days_late",
+        "table": "assessments",
+        "column": "days_late",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "days_late is within [0, None]",
+        "status": "pass",
+        "rows_checked": 117068,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "attendance.schema.columns",
+        "table": "attendance",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "attendance.schema.dtypes",
+        "table": "attendance",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 827022,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "attendance.pk.unique",
+        "table": "attendance",
+        "column": "attendance_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "attendance_id is unique",
+        "status": "pass",
+        "rows_checked": 118146,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "attendance.pk.not_null",
+        "table": "attendance",
+        "column": "attendance_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "attendance_id is never null",
+        "status": "pass",
+        "rows_checked": 118146,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "attendance.completeness.nulls",
+        "table": "attendance",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 827022,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "attendance.uniqueness.full_row",
+        "table": "attendance",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 118146,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "attendance.fk.student_id",
+        "table": "attendance",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "pass",
+        "rows_checked": 118146,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "attendance.allowed.term_name",
+        "table": "attendance",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 118146,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "attendance.range.week",
+        "table": "attendance",
+        "column": "week",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "week is within [1, 14]",
+        "status": "pass",
+        "rows_checked": 118146,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1,
+          "max": 14
+        }
+      },
+      {
+        "check_id": "attendance.range.sessions_scheduled",
+        "table": "attendance",
+        "column": "sessions_scheduled",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "sessions_scheduled is within [0, 10]",
+        "status": "pass",
+        "rows_checked": 118146,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": 10
+        }
+      },
+      {
+        "check_id": "attendance.range.sessions_attended",
+        "table": "attendance",
+        "column": "sessions_attended",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "sessions_attended is within [0, 10]",
+        "status": "pass",
+        "rows_checked": 118146,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": 10
+        }
+      },
+      {
+        "check_id": "attendance.range.attendance_rate",
+        "table": "attendance",
+        "column": "attendance_rate",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "attendance_rate is within [0.0, 1.0]",
+        "status": "pass",
+        "rows_checked": 118146,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      {
+        "check_id": "lms_events.schema.columns",
+        "table": "lms_events",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "lms_events.schema.dtypes",
+        "table": "lms_events",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 1181340,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "lms_events.pk.unique",
+        "table": "lms_events",
+        "column": "event_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "event_id is unique",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "lms_events.pk.not_null",
+        "table": "lms_events",
+        "column": "event_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "event_id is never null",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "lms_events.completeness.nulls",
+        "table": "lms_events",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 1181340,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "lms_events.uniqueness.full_row",
+        "table": "lms_events",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "lms_events.fk.student_id",
+        "table": "lms_events",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "lms_events.allowed.term_name",
+        "table": "lms_events",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "lms_events.range.week",
+        "table": "lms_events",
+        "column": "week",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "week is within [1, 14]",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1,
+          "max": 14
+        }
+      },
+      {
+        "check_id": "lms_events.range.active_days",
+        "table": "lms_events",
+        "column": "active_days",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "active_days is within [0, 7]",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": 7
+        }
+      },
+      {
+        "check_id": "lms_events.range.video_minutes",
+        "table": "lms_events",
+        "column": "video_minutes",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "video_minutes is within [0.0, None]",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "lms_events.range.forum_posts",
+        "table": "lms_events",
+        "column": "forum_posts",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "forum_posts is within [0, None]",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "lms_events.range.resource_views",
+        "table": "lms_events",
+        "column": "resource_views",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "resource_views is within [0, None]",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "lms_events.range.submissions_on_time",
+        "table": "lms_events",
+        "column": "submissions_on_time",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "submissions_on_time is within [0, 5]",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": 5
+        }
+      },
+      {
+        "check_id": "lms_events.range.submissions_late",
+        "table": "lms_events",
+        "column": "submissions_late",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "submissions_late is within [0, 5]",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": 5
+        }
+      },
+      {
+        "check_id": "advising_sessions.schema.columns",
+        "table": "advising_sessions",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "advising_sessions.schema.dtypes",
+        "table": "advising_sessions",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 64026,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "advising_sessions.pk.unique",
+        "table": "advising_sessions",
+        "column": "session_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "session_id is unique",
+        "status": "pass",
+        "rows_checked": 7114,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "advising_sessions.pk.not_null",
+        "table": "advising_sessions",
+        "column": "session_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "session_id is never null",
+        "status": "pass",
+        "rows_checked": 7114,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "advising_sessions.completeness.nulls",
+        "table": "advising_sessions",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 64026,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "advising_sessions.uniqueness.full_row",
+        "table": "advising_sessions",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 7114,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "advising_sessions.fk.student_id",
+        "table": "advising_sessions",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "pass",
+        "rows_checked": 7114,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "advising_sessions.allowed.term_name",
+        "table": "advising_sessions",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7114,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "advising_sessions.allowed.reason",
+        "table": "advising_sessions",
+        "column": "reason",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "reason uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7114,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "advising_sessions.range.duration_min",
+        "table": "advising_sessions",
+        "column": "duration_min",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "duration_min is within [5, 180]",
+        "status": "pass",
+        "rows_checked": 7114,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 5,
+          "max": 180
+        }
+      },
+      {
+        "check_id": "advising_sessions.allowed.mode",
+        "table": "advising_sessions",
+        "column": "mode",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "mode uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7114,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "support_tickets.schema.columns",
+        "table": "support_tickets",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "support_tickets.schema.dtypes",
+        "table": "support_tickets",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 71482,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "support_tickets.pk.unique",
+        "table": "support_tickets",
+        "column": "ticket_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "ticket_id is unique",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "support_tickets.pk.not_null",
+        "table": "support_tickets",
+        "column": "ticket_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "ticket_id is never null",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "support_tickets.completeness.nulls",
+        "table": "support_tickets",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 72350,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.012
+        }
+      },
+      {
+        "check_id": "support_tickets.uniqueness.full_row",
+        "table": "support_tickets",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "support_tickets.fk.student_id",
+        "table": "support_tickets",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "support_tickets.allowed.term_name",
+        "table": "support_tickets",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "support_tickets.allowed.category",
+        "table": "support_tickets",
+        "column": "category",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "category uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "support_tickets.allowed.priority",
+        "table": "support_tickets",
+        "column": "priority",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "priority uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "support_tickets.allowed.status",
+        "table": "support_tickets",
+        "column": "status",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "status uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "support_tickets.range.resolution_hours",
+        "table": "support_tickets",
+        "column": "resolution_hours",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "resolution_hours is within [0.0, None]",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "support_tickets.range.satisfaction",
+        "table": "support_tickets",
+        "column": "satisfaction",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "satisfaction is within [1, 5]",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 1,
+          "max": 5
+        }
+      },
+      {
+        "check_id": "finance.schema.columns",
+        "table": "finance",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "finance.schema.dtypes",
+        "table": "finance",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 75951,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "finance.pk.unique",
+        "table": "finance",
+        "column": "finance_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "finance_id is unique",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "finance.pk.not_null",
+        "table": "finance",
+        "column": "finance_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "finance_id is never null",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "finance.completeness.nulls",
+        "table": "finance",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 75951,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "finance.uniqueness.full_row",
+        "table": "finance",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "finance.fk.student_id",
+        "table": "finance",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "finance.allowed.term_name",
+        "table": "finance",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "finance.range.tuition_due",
+        "table": "finance",
+        "column": "tuition_due",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "tuition_due is within [0.0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "finance.range.scholarship_amount",
+        "table": "finance",
+        "column": "scholarship_amount",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "scholarship_amount is within [0.0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "finance.range.amount_paid",
+        "table": "finance",
+        "column": "amount_paid",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "amount_paid is within [0.0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "finance.range.days_late_payment",
+        "table": "finance",
+        "column": "days_late_payment",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "days_late_payment is within [0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "term_outcomes.schema.columns",
+        "table": "term_outcomes",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every contracted column is present and no undeclared column appears",
+        "status": "pass",
+        "rows_checked": 1,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "missing": [],
+          "undeclared": []
+        }
+      },
+      {
+        "check_id": "term_outcomes.schema.dtypes",
+        "table": "term_outcomes",
+        "column": "*",
+        "dimension": "schema",
+        "severity": "high",
+        "description": "Every column parses to its declared type (worst column governs)",
+        "status": "pass",
+        "rows_checked": 84390,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_with_unparseable_values": {},
+          "per_column_rate": {}
+        }
+      },
+      {
+        "check_id": "term_outcomes.pk.unique",
+        "table": "term_outcomes",
+        "column": "outcome_id",
+        "dimension": "uniqueness",
+        "severity": "high",
+        "description": "outcome_id is unique",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "term_outcomes.pk.not_null",
+        "table": "term_outcomes",
+        "column": "outcome_id",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "outcome_id is never null",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "term_outcomes.completeness.nulls",
+        "table": "term_outcomes",
+        "column": "*",
+        "dimension": "completeness",
+        "severity": "high",
+        "description": "Null rates stay within each column's declared tolerance",
+        "status": "pass",
+        "rows_checked": 84390,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "columns_over_tolerance": {},
+          "table_null_rate": 0.0
+        }
+      },
+      {
+        "check_id": "term_outcomes.uniqueness.full_row",
+        "table": "term_outcomes",
+        "column": "*",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "No fully duplicated rows",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "term_outcomes.fk.student_id",
+        "table": "term_outcomes",
+        "column": "student_id",
+        "dimension": "referential_integrity",
+        "severity": "high",
+        "description": "student_id resolves to students.student_id",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "orphans": 0,
+          "parent_rows": 3000
+        }
+      },
+      {
+        "check_id": "term_outcomes.allowed.term_name",
+        "table": "term_outcomes",
+        "column": "term_name",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_name uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "term_outcomes.range.term_gpa",
+        "table": "term_outcomes",
+        "column": "term_gpa",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "term_gpa is within [0.0, 4.0]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0.0,
+          "max": 4.0
+        }
+      },
+      {
+        "check_id": "term_outcomes.range.credits_earned",
+        "table": "term_outcomes",
+        "column": "credits_earned",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "credits_earned is within [0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "term_outcomes.range.courses_enrolled",
+        "table": "term_outcomes",
+        "column": "courses_enrolled",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "courses_enrolled is within [0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "term_outcomes.range.courses_withdrawn",
+        "table": "term_outcomes",
+        "column": "courses_withdrawn",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "courses_withdrawn is within [0, None]",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "min": 0,
+          "max": null
+        }
+      },
+      {
+        "check_id": "term_outcomes.allowed.at_risk",
+        "table": "term_outcomes",
+        "column": "at_risk",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "at_risk uses the controlled vocabulary",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unexpected_values": []
+        }
+      },
+      {
+        "check_id": "attendance.uniqueness.student_id_term_name_week",
+        "table": "attendance",
+        "column": "student_id,term_name,week",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "Composite key (student_id, term_name, week) is unique",
+        "status": "pass",
+        "rows_checked": 118146,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "lms_events.uniqueness.student_id_term_name_week",
+        "table": "lms_events",
+        "column": "student_id,term_name,week",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "Composite key (student_id, term_name, week) is unique",
+        "status": "pass",
+        "rows_checked": 118134,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "finance.uniqueness.student_id_term_name",
+        "table": "finance",
+        "column": "student_id,term_name",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "Composite key (student_id, term_name) is unique",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "enrolments.uniqueness.student_id_course_id_term_name",
+        "table": "enrolments",
+        "column": "student_id,course_id,term_name",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "Composite key (student_id, course_id, term_name) is unique",
+        "status": "pass",
+        "rows_checked": 29500,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "term_outcomes.uniqueness.student_id_term_name",
+        "table": "term_outcomes",
+        "column": "student_id,term_name",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "Composite key (student_id, term_name) is unique",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "courses.uniqueness.program_id_level_course_title",
+        "table": "courses",
+        "column": "program_id,level,course_title",
+        "dimension": "uniqueness",
+        "severity": "medium",
+        "description": "Composite key (program_id, level, course_title) is unique",
+        "status": "pass",
+        "rows_checked": 120,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "advising_sessions.consistency.notes_hygiene",
+        "table": "advising_sessions",
+        "column": "notes",
+        "dimension": "consistency",
+        "severity": "low",
+        "description": "notes is free of markup, emoji, padding and casing artefacts",
+        "status": "pass",
+        "rows_checked": 7114,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "support_tickets.consistency.comment_hygiene",
+        "table": "support_tickets",
+        "column": "comment",
+        "dimension": "consistency",
+        "severity": "low",
+        "description": "comment is free of markup, emoji, padding and casing artefacts",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "students.consistency.first_name_hygiene",
+        "table": "students",
+        "column": "first_name",
+        "dimension": "consistency",
+        "severity": "low",
+        "description": "first_name is free of markup, emoji, padding and casing artefacts",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "students.consistency.last_name_hygiene",
+        "table": "students",
+        "column": "last_name",
+        "dimension": "consistency",
+        "severity": "low",
+        "description": "last_name is free of markup, emoji, padding and casing artefacts",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "students.consistency.city_hygiene",
+        "table": "students",
+        "column": "city",
+        "dimension": "consistency",
+        "severity": "low",
+        "description": "city is free of markup, emoji, padding and casing artefacts",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "students.timeliness.record_updated_at",
+        "table": "students",
+        "column": "record_updated_at",
+        "dimension": "timeliness",
+        "severity": "medium",
+        "description": "record_updated_at parses and falls inside the 180-day freshness window",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {
+          "unparseable": 0,
+          "stale": 0,
+          "future": 0
+        }
+      },
+      {
+        "check_id": "students.consistency.record_updated_at_iso8601",
+        "table": "students",
+        "column": "record_updated_at",
+        "dimension": "consistency",
+        "severity": "medium",
+        "description": "record_updated_at is stored as ISO-8601 rather than a locale format",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "support_tickets.consistency.created_at_iso8601",
+        "table": "support_tickets",
+        "column": "created_at",
+        "dimension": "consistency",
+        "severity": "medium",
+        "description": "created_at is stored as ISO-8601 rather than a locale format",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "attendance.rule.attended_le_scheduled",
+        "table": "attendance",
+        "column": "*",
+        "dimension": "validity",
+        "severity": "high",
+        "description": "Attendance never exceeds the number of scheduled sessions",
+        "status": "pass",
+        "rows_checked": 118146,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "attendance.rule.rate_matches_counts",
+        "table": "attendance",
+        "column": "*",
+        "dimension": "consistency",
+        "severity": "medium",
+        "description": "attendance_rate equals attended / scheduled",
+        "status": "pass",
+        "rows_checked": 118146,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "assessments.rule.score_le_max",
+        "table": "assessments",
+        "column": "*",
+        "dimension": "validity",
+        "severity": "high",
+        "description": "Awarded marks never exceed the maximum available",
+        "status": "pass",
+        "rows_checked": 117068,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "assessments.rule.weights_sum_to_one",
+        "table": "assessments",
+        "column": "*",
+        "dimension": "consistency",
+        "severity": "low",
+        "description": "Component weights sum to 100% per enrolment",
+        "status": "pass",
+        "rows_checked": 117068,
+        "rows_failed": 1468,
+        "fail_rate": 0.01254,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "finance.rule.paid_le_payable",
+        "table": "finance",
+        "column": "*",
+        "dimension": "validity",
+        "severity": "high",
+        "description": "Payments never exceed tuition net of scholarships",
+        "status": "pass",
+        "rows_checked": 8439,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "enrolments.rule.registration_before_term",
+        "table": "enrolments",
+        "column": "*",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "Registration happens on or before the first teaching day",
+        "status": "pass",
+        "rows_checked": 29500,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "enrolments.rule.census_after_start",
+        "table": "enrolments",
+        "column": "*",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "Census date falls after the first teaching day",
+        "status": "pass",
+        "rows_checked": 29500,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "advising.rule.session_in_term",
+        "table": "advising_sessions",
+        "column": "*",
+        "dimension": "timeliness",
+        "severity": "medium",
+        "description": "Advising sessions fall inside their teaching term",
+        "status": "pass",
+        "rows_checked": 7114,
+        "rows_failed": 5,
+        "fail_rate": 0.000703,
+        "sample": [
+          "2023-01-15 00:00:00",
+          "2023-01-15 00:00:00",
+          "2023-01-15 00:00:00",
+          "2023-01-15 00:00:00",
+          "2023-01-15 00:00:00"
+        ],
+        "details": {}
+      },
+      {
+        "check_id": "students.rule.age_at_entry",
+        "table": "students",
+        "column": "*",
+        "dimension": "validity",
+        "severity": "medium",
+        "description": "Students are at least 15 years old at enrolment",
+        "status": "pass",
+        "rows_checked": 3000,
+        "rows_failed": 0,
+        "fail_rate": 0.0,
+        "sample": [],
+        "details": {}
+      },
+      {
+        "check_id": "support_tickets.rule.created_in_window",
+        "table": "support_tickets",
+        "column": "*",
+        "dimension": "timeliness",
+        "severity": "medium",
+        "description": "Tickets were created inside the extract window",
+        "status": "pass",
+        "rows_checked": 7235,
+        "rows_failed": 19,
+        "fail_rate": 0.002626,
+        "sample": [
+          "2026-06-03 00:00:00",
+          "2024-04-10 00:00:00",
+          "2024-04-12 00:00:00",
+          "2026-10-02 00:00:00",
+          "2024-04-09 00:00:00"
+        ],
+        "details": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+model,family,resampling,pr_auc,roc_auc,brier,log_loss,fit_seconds
+random_forest,forest,class_weight,0.9127,0.9634,0.051,0.1833,0.35
+random_forest_smote,forest,smote,0.907,0.9617,0.0527,0.1904,0.43
+hist_gradient_boosting,boosting,class_weight,0.8993,0.9541,0.053,0.1962,0.2
+logistic_regression,linear,class_weight,0.8838,0.9546,0.0674,0.2215,0.08
+logistic_smote,linear,smote,0.8753,0.9514,0.0644,0.2158,0.17

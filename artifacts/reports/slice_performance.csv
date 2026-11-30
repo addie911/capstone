@@ -1,0 +1,9 @@
+slice,dimension,value,n,positives,base_rate,precision,recall,f1,flag_rate,mean_risk
+faculty=Computing & Engineering,faculty,Computing & Engineering,953,181,0.1899,0.8163,0.884,0.8488,0.2057,0.189
+faculty=Health & Social Sciences,faculty,Health & Social Sciences,645,132,0.2047,0.8143,0.8636,0.8382,0.2171,0.2016
+faculty=Business & Economics,faculty,Business & Economics,580,98,0.169,0.8073,0.898,0.8502,0.1879,0.1749
+faculty=Education & Humanities,faculty,Education & Humanities,272,42,0.1544,0.75,0.9286,0.8298,0.1912,0.1762
+first_generation=0.0,first_generation,0.0,1670,194,0.1162,0.7407,0.8247,0.7805,0.1293,0.1225
+first_generation=1.0,first_generation,1.0,785,260,0.3312,0.8582,0.9308,0.893,0.3592,0.3256
+is_international=0.0,is_international,0.0,1946,317,0.1629,0.8017,0.8675,0.8333,0.1763,0.165
+is_international=1.0,is_international,1.0,509,137,0.2692,0.8194,0.927,0.8699,0.3045,0.2731
