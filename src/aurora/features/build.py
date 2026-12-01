@@ -299,20 +299,25 @@ def build_features(tables: dict[str, pd.DataFrame], config: dict[str, Any]) -> F
     spine = spine.merge(fin, on=["student_id", "term_name"], how="left")
 
     # -- prior-term history ------------------------------------------------
-    previous_term = {terms[index]: terms[index - 1] for index in range(1, len(terms))}
+    # For a row in term T we look up the *same student's* outcome in term T-1.
+    # Shifting the history forward and joining on the current term would attach
+    # the following term's GPA, which is future information and would leak.
     history = outcomes[
         ["student_id", "term_name", "term_gpa", TARGET_COLUMN, "courses_withdrawn", "credits_earned"]
-    ].copy()
-    history["term_name"] = history["term_name"].map(previous_term)
-    history = history.dropna(subset=["term_name"]).rename(
+    ].rename(
         columns={
+            "term_name": "prior_term_name",
             "term_gpa": "prior_term_gpa",
             TARGET_COLUMN: "prior_at_risk",
             "courses_withdrawn": "prior_withdrawn",
             "credits_earned": "prior_credits_earned",
         }
     )
-    spine = spine.merge(history, on=["student_id", "term_name"], how="left")
+    spine["prior_term_name"] = spine["term_index"].map(
+        lambda index: terms[int(index) - 1] if pd.notna(index) and int(index) >= 1 else None
+    )
+    spine = spine.merge(history, on=["student_id", "prior_term_name"], how="left")
+    spine = spine.drop(columns=["prior_term_name"])
     spine["has_prior_term"] = spine["prior_term_gpa"].notna().astype(int)
 
     # -- finalisation ------------------------------------------------------

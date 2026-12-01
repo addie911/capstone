@@ -426,6 +426,27 @@ def clean_advising(
     df["session_date"], invalid = _datetime(df["session_date"])
     result.add("advising_sessions", "coerce_type", "session_date", invalid, "parse to datetime")
 
+    term_windows = {
+        "2024-Fall": (pd.Timestamp("2024-08-01"), pd.Timestamp("2024-12-31")),
+        "2025-Spring": (pd.Timestamp("2024-12-01"), pd.Timestamp("2025-05-31")),
+        "2025-Fall": (pd.Timestamp("2025-08-01"), pd.Timestamp("2025-12-31")),
+        "2026-Spring": (pd.Timestamp("2025-12-01"), pd.Timestamp("2026-05-31")),
+    }
+    lower = df["term_name"].map(lambda term: term_windows.get(str(term), (pd.Timestamp.min, pd.Timestamp.max))[0])
+    upper = df["term_name"].map(lambda term: term_windows.get(str(term), (pd.Timestamp.min, pd.Timestamp.max))[1])
+    outside = df["session_date"].notna() & (
+        (df["session_date"] < pd.to_datetime(lower)) | (df["session_date"] > pd.to_datetime(upper))
+    )
+    if outside.any():
+        df.loc[outside & (df["session_date"] < pd.to_datetime(lower)), "session_date"] = pd.to_datetime(lower[outside & (df["session_date"] < pd.to_datetime(lower))])
+        # recompute upper for remaining outside (after lower clamp) - simpler clamp by row
+        upper_dt = pd.to_datetime(upper)
+        lower_dt = pd.to_datetime(lower)
+        outside2 = df["session_date"].notna() & ((df["session_date"] < lower_dt) | (df["session_date"] > upper_dt))
+        df.loc[outside2 & (df["session_date"] < lower_dt), "session_date"] = lower_dt[outside2 & (df["session_date"] < lower_dt)]
+        df.loc[outside2 & (df["session_date"] > upper_dt), "session_date"] = upper_dt[outside2 & (df["session_date"] > upper_dt)]
+    result.add("advising_sessions", "constraint", "session_date", int(outside.sum()), "clamp to teaching term window", "session timestamp outside term")
+
     before = len(df)
     df = df.drop_duplicates(subset=["session_id"], keep="first")
     result.add("advising_sessions", "deduplicate", "session_id", before - len(df), "keep first occurrence", "double-booked session")
@@ -439,7 +460,11 @@ def clean_advising(
 
 
 def clean_tickets(
-    frame: pd.DataFrame, result: CleanResult, valid_students: set[str], terms: list[str]
+    frame: pd.DataFrame,
+    result: CleanResult,
+    valid_students: set[str],
+    terms: list[str],
+    snapshot_date: pd.Timestamp | str | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     df = frame.copy()
     df["student_id"] = _text(df["student_id"])
@@ -452,6 +477,15 @@ def clean_tickets(
     df["term_name"] = df["term_name"].map(lambda value: lookup.get(_term_key(value), value)).astype("string")
     df["created_at"], invalid = _datetime(df["created_at"])
     result.add("support_tickets", "coerce_type", "created_at", invalid, "parse ISO and locale timestamps")
+
+    snapshot = pd.Timestamp(snapshot_date) if snapshot_date is not None else pd.Timestamp("2026-04-24")
+    lower_bound = pd.Timestamp("2024-08-01")
+    upper_bound = snapshot + pd.Timedelta(days=1)
+    outside = df["created_at"].notna() & ((df["created_at"] < lower_bound) | (df["created_at"] > upper_bound))
+    if outside.any():
+        df.loc[outside & (df["created_at"] < lower_bound), "created_at"] = lower_bound
+        df.loc[outside & (df["created_at"] > upper_bound), "created_at"] = upper_bound
+    result.add("support_tickets", "constraint", "created_at", int(outside.sum()), "clamp to extract window", "ticket timestamp outside extract window")
 
     df["satisfaction"], sat_stats = _numeric(df["satisfaction"], integer=True, minimum=1, maximum=5)
     result.add("support_tickets", "constraint", "satisfaction", sat_stats["clipped"], "clip to the 1-5 scale", "legacy 0-6 survey values")
@@ -637,7 +671,13 @@ def clean_tables(tables: dict[str, pd.DataFrame], config: dict[str, Any]) -> Cle
 
     tickets_q = pd.DataFrame()
     if "support_tickets" in tables:
-        tickets, tickets_q = clean_tickets(tables["support_tickets"], result, valid_students, terms)
+        tickets, tickets_q = clean_tickets(
+            tables["support_tickets"],
+            result,
+            valid_students,
+            terms,
+            snapshot_date=config["data"]["snapshot_date"],
+        )
         result.tables["support_tickets"] = tickets
 
     finance_q = pd.DataFrame()
