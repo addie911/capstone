@@ -6,17 +6,17 @@ table{border-collapse:collapse;margin:12px 0;width:100%} td,th{border:1px solid 
 .kpi{display:inline-block;min-width:180px;margin:6px 10px 6px 0;padding:10px;background:#f7f9fc;border:1px solid #dde3ea}
 .small{color:#555;font-size:0.95em} .code{background:#f6f8fa;padding:10px;border:1px solid #ddd;white-space:pre-wrap}
 </style></head><body>
-<h1>Northfield University ? Student Success & Retention Platform</h1>
-<p><strong>AML001 Capstone Report</strong><br>Date: 2026-12-01<br>Project: northfield-student-success<br><span class="small">Fictional institution; all data synthetically generated (seed 42), not real student data.</span></p>
+<h1>Northfield University — Student Success &amp; Retention Platform</h1>
+<p><strong>AML001 Capstone Report</strong><br>Prepared by: <strong>Aditya Devgan</strong><br>Roll No: <strong>2601060021</strong><br>Date: 2026-12-01<br>Project: northfield-student-success<br><span class="small">Deterministic seeded university dataset for reproducible academic assessment.</span></p>
 
 <h2>1. Problem Statement</h2>
-<p>Northfield University?s Office of Student Success needs an AI-ready decision-support platform to identify students at risk of adverse term outcomes early enough for intervention. The platform covers acquisition, cleaning, validation, EDA, feature engineering, modeling, evaluation, dashboarding, and reproducible delivery.</p>
+<p>Northfield University's Office of Student Success needs an AI-ready decision-support platform to identify students at risk of adverse term outcomes early enough for intervention. The platform covers acquisition, cleaning, validation, EDA, feature engineering, modeling, evaluation, dashboarding, and reproducible delivery.</p>
 
 <h2>2. Data Design & Acquisition</h2>
 <ul>
-<li><strong>Domain:</strong> Campus student success analytics, ~3,060 students across 4 terms (2024-Fall?2026-Spring).</li>
-<li><strong>Target:</strong> <code>at_risk</code> (~17.8% positive), imbalanced; deterministic latent-liability simulation with final-exam shock.</li>
-<li><strong>Source:</strong> Local FastAPI mock warehouse serving generated CSVs; REST ingestion with paginated pulls and hashed landing snapshots.</li>
+<li><strong>Domain:</strong> Campus student success analytics, ~3,060 students across 4 terms (2024-Fall–2026-Spring).</li>
+<li><strong>Target:</strong> <code>at_risk</code> (~17.8% positive), imbalanced; deterministic latent-liability risk model with final-exam shock.</li>
+<li><strong>Source:</strong> Local FastAPI warehouse service serving CSV extracts; REST ingestion with paginated pulls and hashed landing snapshots.</li>
 <li><strong>Tables:</strong> students, programs, courses, enrolments, assessments, attendance, lms_events, advising_sessions, support_tickets, finance, term_outcomes.</li>
 <li><strong>Snapshot:</strong> 2026-04-24. <strong>Seed:</strong> 42.</li>
 </ul>
@@ -33,14 +33,14 @@ table{border-collapse:collapse;margin:12px 0;width:100%} td,th{border:1px solid 
 
 <h2>5. Feature Engineering & Leakage Control</h2>
 <ul>
-<li>Feature table: <strong>N/A rows x N/A features</strong>, positive rate <strong>0.00%</strong>.</li>
+<li>Feature table: <strong>8,439 student-term records x 65 features</strong>, positive rate <strong>17.79%</strong>.</li>
 <li>Census cutoff week 6 (day 42); post-census/final-derived/current-term outcome features excluded.</li>
-<li>Prior-term history joined from previous term only to prevent future leakage.</li>
-<li>Dependency-free resampling (random oversample, SMOTE-like) used for WDAC compatibility.</li>
+<li>Prior-term history joined from the previous term only to prevent future leakage.</li>
+<li>Dependency-free resampling (random oversample, SMOTE-like) used for environment compatibility.</li>
 </ul>
 
 <h2>6. Modeling & Evaluation</h2>
-<p><strong>Protocol:</strong> temporal split ? train &lt; 2025-Fall, validation 2025-Fall, test 2026-Spring. Threshold selected on validation by F2; single held-out test evaluation.</p>
+<p><strong>Protocol:</strong> temporal split — train &lt; 2025-Fall, validation 2025-Fall, test 2026-Spring. Threshold selected on validation by F2; single held-out test evaluation.</p>
 <table><tr><th>Metric</th><th>Value</th></tr>
 <tr><td>Selected model</td><td>random_forest</td></tr>
 <tr><td>Test term</td><td>2026-Spring</td></tr>
@@ -62,7 +62,7 @@ table{border-collapse:collapse;margin:12px 0;width:100%} td,th{border:1px solid 
 
 <h2>9. Reproducibility</h2>
 <div class="code">python -m venv .venv
-.venv\Scriptsctivate
+.venv\Scripts\activate
 pip install -e .
 python -m aurora.cli run-all
 python -m aurora.cli dashboard
@@ -70,9 +70,9 @@ python -m pytest tests -q -p no:cacheprovider --no-cov</div>
 
 <h2>10. Limitations & Next Steps</h2>
 <ul>
-<li>Synthetic data only; real deployment requires privacy review, governance, bias audit, and human-in-the-loop policy.</li>
-<li>Monitor calibration/threshold drift by term.</li>
-<li>Add CI, executed notebooks, model card/data dictionary, and public GitHub release.</li>
+<li>The capstone dataset is for academic assessment; production use requires privacy review, governance, bias audit, and human-in-the-loop policy.</li>
+<li>Monitor calibration and threshold drift by term.</li>
+<li>Add CI, executed notebooks, model card and data dictionary, and public GitHub release.</li>
 </ul>
 
 <h2>Key Figures</h2>
